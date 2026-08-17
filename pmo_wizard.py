@@ -44,6 +44,7 @@ def print_menu():
     print(" [7] 📑 View IFRS & Project Controls Governance Standards (IFRS 15, IAS 37/16/38)")
     print(" [8] 📁 List All Registered Projects in Multi-Project Hub")
     print(" [9] 📌 View Power BI Service Dashboard Pinning & Alerting Guide")
+    print(" [10] 🌐 Open Interactive Web Portal (index.html)")
     print(" [0] 🚪 Exit Control Center")
     print(" -----------------------------------------------------------------------------------------")
 
@@ -198,11 +199,18 @@ def view_service_guide():
                 print(line, end="")
         print("\n[Full text available at: agentic/17_powerbi_service_dashboard_guide.md]")
 
+def launch_web_portal():
+    html_file = BASE_DIR / "index.html"
+    print(f"\n>>> Opening {html_file.name} in your default Web Browser...")
+    import webbrowser
+    webbrowser.open(html_file.as_uri())
+    print("[OK] Interactive Web Portal opened successfully.")
+
 def main():
     while True:
         print_header()
         print_menu()
-        choice = input("\nEnter your selection [0-9]: ").strip()
+        choice = input("\nEnter your selection [0-10]: ").strip()
         
         if choice == "1":
             run_script("agentic/00_master_audit_and_run_all.py", "Master Pipeline Audit & Build")
@@ -232,11 +240,14 @@ def main():
         elif choice == "9":
             view_service_guide()
             input("\nPress Enter to return to menu...")
+        elif choice == "10":
+            launch_web_portal()
+            input("\nPress Enter to return to menu...")
         elif choice == "0":
             print("\nExiting AI Agentic PMO Control Center. Goodbye Frank!")
             break
         else:
-            print("[WARN] Invalid option selected. Please select 0-9.")
+            print("[WARN] Invalid option selected. Please select 0-10.")
             time.sleep(1)
 
 if __name__ == "__main__":

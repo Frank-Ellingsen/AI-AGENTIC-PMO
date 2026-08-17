@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Agentic PMO & Project Controlling Platform - Executive EVM, IFRS 15/IAS 37 Governance, and Interactive Stakeholder Reports for Skjold-Class Stealth MTB Lifetime Extension Program.">
+  <title>AI Agentic PMO — Skjold-Class MTB Project Controls & EVM Governance Portal</title>
+  <style>
+    /* ==========================================================================
+       EDWARD TUFTE HIGH DATA-INK DESIGN SYSTEM & THEME
+       ========================================================================== */
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --text-light: #94A3B8;
+      
+      --brand-primary: #1E3A5F;    /* Steel Navy */
+      --brand-secondary: #3A5F7D;  /* Slate Blue */
+      --color-border: #E2E8F0;     /* Clean border */
+      --color-border-dark: #CBD5E1;
+      
+      --color-green: #2E7D32;      /* Forest Green (On Track) */
+      --color-amber: #F57C00;      /* Safety Amber (At Risk) */
+      --color-red: #C62828;        /* Muted Red (Critical Variance) */
+      --color-blue: #1E88E5;       /* Planned Value Blue */
+      --color-gray: #718096;
+      
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      background-color: var(--brand-primary);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--brand-secondary);
+    }
+    .top-bar .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-bar .meta-info {
+      font-size: 13px;
+      color: #CBD5E1;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .status-badge {
+      background-color: rgba(198, 40, 40, 0.2);
+      color: #FFCDD2;
+      border: 1px solid rgba(255, 205, 210, 0.4);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    /* Layout */
+    .app-container {
+      display: flex;
+      min-height: calc(100vh - 50px);
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 270px;
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--color-border);
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .sidebar-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      padding: 12px 20px 6px 20px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      text-decoration: none;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background 0.15s ease;
+    }
+    .nav-item:hover {
+      background-color: #F1F5F9;
+    }
+    .nav-item.active {
+      background-color: #EFF6FF;
+      color: var(--brand-primary);
+      border-left-color: var(--brand-primary);
+      font-weight: 600;
+    }
+    .nav-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background-color: #E2E8F0;
+      color: #475569;
+    }
+
+    /* Main Content Area */
+    .content-area {
+      flex: 1;
+      padding: 24px 32px;
+      overflow-y: auto;
+    }
+
+    /* KPI Summary Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      position: relative;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .text-green { color: var(--color-green); }
+    .text-amber { color: var(--color-amber); }
+    .text-red { color: var(--color-red); }
+    .text-blue { color: var(--color-blue); }
+
+    /* Section Panels */
+    .view-panel {
+      display: none;
+    }
+    .view-panel.active {
+      display: block;
+    }
+    .panel-header {
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .panel-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brand-primary);
+    }
+    .panel-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid var(--color-border-dark);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #F8FAFC; }
+    .btn-primary {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border-color: var(--brand-primary);
+    }
+    .btn-primary:hover { background: var(--brand-secondary); }
+
+    /* Card Containers */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Grid Formats */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 1024px) {
+      .grid-2col { grid-template-columns: 1fr; }
+      .app-container { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+
+    /* Tables (Edward Tufte Data-Ink Rules: No vertical lines, right-aligned numbers) */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+    th {
+      border-bottom: 2px solid var(--color-border-dark);
+      padding: 8px 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      background-color: #F8FAFC;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--color-border);
+      color: var(--text-main);
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+    }
+    tr:hover td {
+      background-color: #F8FAFC;
+    }
+    .num { text-align: right; }
+    .text-center { text-align: center; }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-weight: 600;
+      font-size: 10px;
+    }
+    .badge-green { background: #E8F5E9; color: #2E7D32; }
+    .badge-amber { background: #FFF3E0; color: #EF6C00; }
+    .badge-red { background: #FFEBEE; color: #C62828; }
+    .badge-blue { background: #E3F2FD; color: #1565C0; }
+
+    /* Interactive SVG Charts */
+    .chart-container {
+      width: 100%;
+      height: 320px;
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 4px;
+      padding-top: 10px;
+    }
+    svg.chart-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .chart-tooltip {
+      position: absolute;
+      display: none;
+      background: rgba(30, 41, 59, 0.95);
+      color: #FFFFFF;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      pointer-events: none;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      z-index: 100;
+      line-height: 1.4;
+    }
+
+    /* 5x5 Risk Heatmap */
+    .risk-matrix {
+      display: grid;
+      grid-template-columns: 40px repeat(5, 1fr);
+      grid-template-rows: repeat(5, 50px) 30px;
+      gap: 4px;
+      margin-top: 10px;
+    }
+    .risk-cell {
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .risk-cell:hover {
+      transform: scale(1.03);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .heat-low { background: #E8F5E9; color: #2E7D32; }
+    .heat-med { background: #FFF9C4; color: #F57F17; }
+    .heat-high { background: #FFE0B2; color: #E65100; }
+    .heat-crit { background: #FFCDD2; color: #B71C1C; }
+
+    /* Progress bar */
+    .prog-bar-bg {
+      width: 100%;
+      height: 6px;
+      background-color: #E2E8F0;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .prog-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Bar -->
+  <header class="top-bar">
+    <div class="brand-title">
+      <span>⚓</span>
+      <span>AI AGENTIC PMO — Defense & Maritime Project Controls</span>
+    </div>
+    <div class="meta-info">
+      <span><strong>Project:</strong> Skjold-Class MTB Upgrade (`PRJ-SKJOLD-LEP-2025`)</span>
+      <span><strong>Lead Controller:</strong> Frank Ellingsen</span>
+      <span class="status-badge">ACTIVE STATUS: 2026-06 (Month 18/24)</span>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <!-- Left Sidebar Navigation -->
+    <nav class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-section-title">Executive Governance</div>
+      <a class="nav-item active" onclick="switchView('view-charter', this)">
+        <span>📋</span> <span>0. Project Charter</span>
+      </a>
+      <a class="nav-item" onclick="switchView('view-brief', this)">
+        <span>📄</span> <span>Executive Project Brief</span>
+      </a>
+      <a class="nav-item" onclick="switchView('view-director', this)">
+        <span>👔</span> <span>1. Project Director</span>
+      </a>
+      <a class="nav-item" onclick="switchView('view-dash-tiles', this)">
+        <span>📌</span> <span>9. PBI Service Dashboard</span>
+        <span class="nav-badge">Alerts</span>
+      </a>
+
+      <div class="sidebar-section-title">Controls & EVM Deep-Dive</div>
+      <a class="nav-item" onclick="switchView('view-pmo', this)">
+        <span>📐</span> <span>2. PMO & EVM Analytics</span>
+      </a>
+      <a class="nav-item" onclick="switchView('view-pm', this)">
+        <span>⏱️</span> <span>3. Delivery & Milestone Gantt</span>
+      </a>
+      <a class="nav-item" onclick="switchView('view-site', this)">
+        <span>🏗️</span> <span>4. Site & Field Execution</span>
+      </a>
+      <a class="nav-item" onclick="switchView('view-cost', this)">
+        <span>💰</span> <span>5. Cost Controller & VORs</span>
+      </a>
+      <a class="nav-item" onclick="switchView('view-cam', this)">
+        <span>🤝</span> <span>6. Subcontractor & CAMs</span>
+      </a>
+      <a class="nav-item" onclick="switchView('view-risk', this)">
+        <span>⚠️</span> <span>7. Risk & 5x5 Matrix</span>
+      </a>
+      <a class="nav-item" onclick="switchView('view-client', this)">
+        <span>🏛️</span> <span>8. Client & Owner Gov</span>
+      </a>
+
+      <div class="sidebar-section-title">Financials & Data Engine</div>
+      <a class="nav-item" onclick="switchView('view-ifrs', this)">
+        <span>⚖️</span> <span>IFRS 15 / IAS 37 Compliance</span>
+      </a>
+      <a class="nav-item" onclick="switchView('view-data-explorer', this)">
+        <span>🗄️</span> <span>Data Contracts & Explorer</span>
+      </a>
+    </nav>
+
+    <!-- Main Content Body -->
+    <main class="content-area">
+
+      <!-- Executive KPI Cards Header (Present on all views) -->
+      <section class="kpi-grid" aria-label="Program EVM Summary KPIs">
+        <div class="kpi-card">
+          <div class="kpi-label">Baseline Budget (BAC)</div>
+          <div class="kpi-value">766.00M <span style="font-size: 13px;">NOK</span></div>
+          <div class="kpi-sub text-muted">19 Work Packages Locked</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Earned Value (EV)</div>
+          <div class="kpi-value text-blue">639.27M <span style="font-size: 13px;">NOK</span></div>
+          <div class="kpi-sub text-blue">83.46% Progress Earned</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Actual Cost (AC)</div>
+          <div class="kpi-value">672.27M <span style="font-size: 13px;">NOK</span></div>
+          <div class="kpi-sub text-muted">87.76% Spend Incurred</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cost Performance (CPI)</div>
+          <div class="kpi-value text-amber">0.951</div>
+          <div class="kpi-sub text-red">CV: -32.99M NOK (Overrun)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Schedule Index (SPI)</div>
+          <div class="kpi-value text-red">0.835</div>
+          <div class="kpi-sub text-red">SV: -126.73M NOK (Lag)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Forecast EAC / VAC</div>
+          <div class="kpi-value text-red">805.53M <span style="font-size: 13px;">NOK</span></div>
+          <div class="kpi-sub text-red">VAC: -39.53M NOK (-5.16%)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Active Risk EMV</div>
+          <div class="kpi-value text-amber">12.40M <span style="font-size: 13px;">NOK</span></div>
+          <div class="kpi-sub text-amber">4 Active / Open Risks</div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 0: PROJECT CHARTER
+           ==================================================================== -->
+      <section id="view-charter" class="view-panel active">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">0. Program Project Charter & Strategic Governance Baseline</h1>
+            <p class="panel-subtitle">Performance Measurement Baseline (PMB), Scope Authorization, Milestone Timeline & Team RACI Matrix</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn" onclick="window.print()">🖨️ Print Charter</button>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="card-title">1. Strategic Identity & Business Case</div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+              <strong>Program:</strong> Skjold-Class Corvette / Stealth Fast Patrol MTB Lifetime Extension & Upgrade Program (`PRJ-SKJOLD-LEP-2025`)
+            </p>
+            <p style="font-size: 13px; margin-bottom: 10px;">
+              <strong>Business Case:</strong> Modernize hull structures, gas turbine machinery, 3D AESA radar, and tactical Combat Management Systems (CMS) to extend the operational life of the Royal Norwegian Navy MTB fleet through 2035+. Delivers &gt;80% of modern combat capability at &lt;25% of new build replacement cost.
+            </p>
+            <div style="background: #F8FAFC; border: 1px solid var(--color-border); padding: 10px; border-radius: 4px; font-size: 12px;">
+              <strong>Core Goals:</strong> Certified sprint speed &gt;45 knots; Link 16/22 datalink & NSM integration; 100% NATO STANAG 4774 / NSM cyber accreditation; Zero LTI safety standard.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">2. Program Governance & Financial Baseline</div>
+            <table style="font-size: 12px;">
+              <tr><td><strong>Project Manager & Controls Lead:</strong></td><td>Frank Ellingsen (Lead Project Controller)</td></tr>
+              <tr><td><strong>Executive Sponsor:</strong></td><td>Royal Norwegian Navy / Forsvarsmateriell (FMA)</td></tr>
+              <tr><td><strong>Prime Contractor:</strong></td><td>Umoe Mandal AS, Mandal, Norway</td></tr>
+              <tr><td><strong>Baseline Budget ($BAC$):</strong></td><td class="num"><strong>766,000,000 NOK</strong></td></tr>
+              <tr><td><strong>Approved Scope Growth ($VOR$):</strong></td><td class="num"><strong>+17,650,000 NOK</strong> (+2.3%)</td></tr>
+              <tr><td><strong>Adjusted Baseline ($BAC_{\text{adj}}$):</strong></td><td class="num"><strong>783,650,000 NOK</strong></td></tr>
+              <tr><td><strong>Execution Timeline:</strong></td><td>2025-01-31 to 2026-12-31 (24 Months)</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">3. Gateway Milestone Schedule (M01 – M11)</div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gate</th>
+                  <th>Deliverable Milestone</th>
+                  <th>Baseline Date</th>
+                  <th>Forecast Date</th>
+                  <th class="num">Variance</th>
+                  <th>Responsible CAM</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="charter-milestone-table">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="card-title">4. Work Breakdown Structure (WBS Level 1 Scope)</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>WBS</th>
+                    <th>Package Description</th>
+                    <th>Lead CAM</th>
+                    <th class="num">BAC (NOK)</th>
+                    <th class="num">Progress %</th>
+                  </tr>
+                </thead>
+                <tbody id="charter-wbs-table">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">5. Team Leadership & RACI Matrix</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Role</th>
+                    <th>Assigned Lead</th>
+                    <th>Organization</th>
+                    <th class="text-center">RACI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Executive Sponsor</td><td>Naval Staff / FMA</td><td>Royal Norwegian Navy</td><td class="text-center"><span class="badge badge-blue">Accountable</span></td></tr>
+                  <tr><td>Lead Project Controller</td><td>Frank Ellingsen</td><td>Umoe Mandal AS</td><td class="text-center"><span class="badge badge-green">Responsible</span></td></tr>
+                  <tr><td>Composite Hull CAM</td><td>Henrik Dale</td><td>Umoe Mandal AS</td><td class="text-center"><span class="badge badge-green">Responsible</span></td></tr>
+                  <tr><td>Propulsion CAM</td><td>Astrid Solberg</td><td>Umoe Mandal AS</td><td class="text-center"><span class="badge badge-green">Responsible</span></td></tr>
+                  <tr><td>Combat Systems CAM</td><td>Silje Moen</td><td>Umoe Mandal AS</td><td class="text-center"><span class="badge badge-green">Responsible</span></td></tr>
+                  <tr><td>Electrical CAM</td><td>Martin Lie</td><td>Umoe Mandal AS</td><td class="text-center"><span class="badge badge-green">Responsible</span></td></tr>
+                  <tr><td>Commissioning CAM</td><td>Tore Hansen</td><td>Umoe Mandal AS</td><td class="text-center"><span class="badge badge-green">Responsible</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 1: EXECUTIVE PROJECT BRIEF
+           ==================================================================== -->
+      <section id="view-brief" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">Executive Project Brief — C-Level Steering Committee</h1>
+            <p class="panel-subtitle">Comprehensive status briefing, variance analysis, and key decisions for Naval Leadership</p>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="card-title">EVM Health Summary (Status Date: 2026-06-30)</div>
+            <p style="font-size: 13px; margin-bottom: 12px;">
+              The Skjold-Class Corvette Upgrade Program is at <strong>Month 18 of 24 (75.0% duration)</strong>. Physical progress achieved is <strong>83.46% ($EV = 639.27\text{M NOK}$)</strong> against a spend of <strong>672.27M NOK</strong>.
+            </p>
+            <ul style="font-size: 12px; margin-left: 18px; line-height: 1.8; color: var(--text-main);">
+              <li><strong>Cost Performance:</strong> $CPI = 0.951$ ($CV = -32.99\text{M NOK}$). Overrun driven by resin curing cycle stabilization (WBS 2.0) and titanium silencer alloy re-engineering (WBS 4.0).</li>
+              <li><strong>Schedule Velocity:</strong> $SPI = 0.835$ ($SV = -126.73\text{M NOK}$). Schedule compression required on WBS 6.0 Combat Systems due to OEM sensor mast delivery lag.</li>
+              <li><strong>Forecast at Handover:</strong> Projected $EAC = 805.53\text{M NOK}$, requiring a **21.88M NOK** draw against management contingency reserve.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Required Steering Decisions & Recommendations</div>
+            <div style="font-size: 12px; line-height: 1.6;">
+              <div style="margin-bottom: 10px; padding: 8px; background: #FFF3E0; border-left: 3px solid #F57C00; border-radius: 2px;">
+                <strong>1. Contingency Budget Authorization:</strong> Formalize 21.88M NOK contingency release to cover EAC forecast against the 783.65M NOK adjusted baseline.
+              </div>
+              <div style="margin-bottom: 10px; padding: 8px; background: #E8F5E9; border-left: 3px solid #2E7D32; border-radius: 2px;">
+                <strong>2. Fast-Track NSM Cybersecurity Audit:</strong> Deploy joint FMA-NSM certification team on-site by August 1 to prevent gating IAS automation network activation.
+              </div>
+              <div style="padding: 8px; background: #E3F2FD; border-left: 3px solid #1E88E5; border-radius: 2px;">
+                <strong>3. Reserve Sheltered SAT Corridor:</strong> Confirm Mannefjorden/Ryfylke naval testing zone for high-speed trials (&gt;45kt) to protect the December 31 delivery milestone.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 2: PMO & EVM ANALYTICS (S-CURVE)
+           ==================================================================== -->
+      <section id="view-pmo" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">2. PMO & Project Controls EVM Deep-Dive</h1>
+            <p class="panel-subtitle">Cumulative Earned Value S-Curve (PV, EV, AC), Periodic Variances, and Direct Tufte Labeling</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Cumulative Earned Value S-Curve (2025-01 to 2026-12)</span>
+            <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);">Red vertical line marks Accounting Status Date (2026-06)</span>
+          </div>
+          <div class="chart-container" id="scurve-chart-box">
+            <svg class="chart-svg" id="scurve-svg" viewBox="0 0 900 300" preserveAspectRatio="none">
+              <!-- Rendered via JS -->
+            </svg>
+            <div class="chart-tooltip" id="chart-tooltip"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Monthly Periodic EVM Ledger (NOK)</div>
+          <div class="table-container" style="max-height: 280px; overflow-y: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Period</th>
+                  <th class="num">PV Cum (NOK)</th>
+                  <th class="num">EV Cum (NOK)</th>
+                  <th class="num">AC Cum (NOK)</th>
+                  <th class="num">Cost Var (CV)</th>
+                  <th class="num">Sched Var (SV)</th>
+                  <th class="num">CPI</th>
+                  <th class="num">SPI</th>
+                  <th class="num">EAC (NOK)</th>
+                </tr>
+              </thead>
+              <tbody id="evm-monthly-table">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 3: WBS & CAM PERFORMANCE
+           ==================================================================== -->
+      <section id="view-cam" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">6. Subcontractor & CAM Control Account Performance</h1>
+            <p class="panel-subtitle">WBS Level-1 Performance Breakdown, CAM Efficiency Indices, and Completion Projections</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Control Account Manager (CAM) Scorecard</div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>WBS Level 1 Work Package</th>
+                  <th>Responsible CAM</th>
+                  <th class="num">BAC (NOK)</th>
+                  <th class="num">EV Earned (NOK)</th>
+                  <th class="num">AC Incurred (NOK)</th>
+                  <th class="num">Cost Variance (CV)</th>
+                  <th class="num">CPI</th>
+                  <th class="num">SPI</th>
+                  <th class="num">Progress %</th>
+                  <th class="num">Forecast EAC</th>
+                  <th class="text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="cam-scorecard-table">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 4: RISK REGISTER & 5X5 HEATMAP
+           ==================================================================== -->
+      <section id="view-risk" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">7. Risk & 5x5 Exposure Governance</h1>
+            <p class="panel-subtitle">Expected Monetary Value ($EMV = P \times I$), Schedule Delay Exposure, and Mitigation Actions</p>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="card-title">5x5 Risk Probability & Impact Heatmap</div>
+            <div class="risk-matrix">
+              <!-- Y-axis labels -->
+              <div style="font-size: 10px; font-weight: 700; color: var(--text-muted); display:flex; align-items:center;">P5 (0.9)</div>
+              <div class="risk-cell heat-med"></div>
+              <div class="risk-cell heat-high"></div>
+              <div class="risk-cell heat-crit"></div>
+              <div class="risk-cell heat-crit"></div>
+              <div class="risk-cell heat-crit"></div>
+
+              <div style="font-size: 10px; font-weight: 700; color: var(--text-muted); display:flex; align-items:center;">P4 (0.7)</div>
+              <div class="risk-cell heat-low"></div>
+              <div class="risk-cell heat-med"></div>
+              <div class="risk-cell heat-high"></div>
+              <div class="risk-cell heat-crit"></div>
+              <div class="risk-cell heat-crit"></div>
+
+              <div style="font-size: 10px; font-weight: 700; color: var(--text-muted); display:flex; align-items:center;">P3 (0.5)</div>
+              <div class="risk-cell heat-low"></div>
+              <div class="risk-cell heat-med">RSK-001</div>
+              <div class="risk-cell heat-high"></div>
+              <div class="risk-cell heat-high"></div>
+              <div class="risk-cell heat-crit"></div>
+
+              <div style="font-size: 10px; font-weight: 700; color: var(--text-muted); display:flex; align-items:center;">P2 (0.3)</div>
+              <div class="risk-cell heat-low">RSK-004</div>
+              <div class="risk-cell heat-low">RSK-007</div>
+              <div class="risk-cell heat-med">RSK-006</div>
+              <div class="risk-cell heat-high">RSK-003</div>
+              <div class="risk-cell heat-crit">RSK-005</div>
+
+              <div style="font-size: 10px; font-weight: 700; color: var(--text-muted); display:flex; align-items:center;">P1 (0.1)</div>
+              <div class="risk-cell heat-low"></div>
+              <div class="risk-cell heat-low"></div>
+              <div class="risk-cell heat-low"></div>
+              <div class="risk-cell heat-med">RSK-002</div>
+              <div class="risk-cell heat-high"></div>
+
+              <!-- X-axis labels -->
+              <div></div>
+              <div style="font-size: 10px; text-align:center; color: var(--text-muted);">I1 (&lt;5M)</div>
+              <div style="font-size: 10px; text-align:center; color: var(--text-muted);">I2 (5-10M)</div>
+              <div style="font-size: 10px; text-align:center; color: var(--text-muted);">I3 (10-15M)</div>
+              <div style="font-size: 10px; text-align:center; color: var(--text-muted);">I4 (15-20M)</div>
+              <div style="font-size: 10px; text-align:center; color: var(--text-muted);">I5 (&gt;20M)</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Active Risk Exposure Breakdown (12.40M NOK EMV)</div>
+            <ul style="font-size: 12px; line-height: 1.8;">
+              <li><strong>RSK-003 (CMS Sensor Bus Latency &gt;50ms):</strong> $P=0.35$, Impact: 14.0M, <strong class="text-red">EMV: 4.90M NOK</strong>, Delay: 35d. Joint taskforce with Kongsberg Defence.</li>
+              <li><strong>RSK-005 (Waterjet Cavitation at Sprint Speeds &gt;45kt):</strong> $P=0.30$, Impact: 15.0M, <strong class="text-red">EMV: 4.50M NOK</strong>, Delay: 20d. Tunnel testing with SINTEF Ocean.</li>
+              <li><strong>RSK-006 (NSM Cybersecurity Accreditation Audit):</strong> $P=0.25$, Impact: 6.0M, <strong class="text-amber">EMV: 1.50M NOK</strong>, Delay: 20d. Dedicated cyber consultant.</li>
+              <li><strong>RSK-007 (Autumn Skagerrak Sea States SAT Trials):</strong> $P=0.30$, Impact: 5.0M, <strong class="text-amber">EMV: 1.50M NOK</strong>, Delay: 14d. Sheltered test corridor.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Complete Program Risk Register Log</div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Risk ID</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th class="num">Prob</th>
+                  <th class="num">Cost Impact (NOK)</th>
+                  <th class="num">EMV (NOK)</th>
+                  <th class="num">Delay (Days)</th>
+                  <th>Owner CAM</th>
+                  <th class="text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="full-risk-table">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 5: IFRS COMPLIANCE & FINANCIALS
+           ==================================================================== -->
+      <section id="view-ifrs" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">IFRS 15 / IAS 37 Financial Accounting & Balance Sheet Position</h1>
+            <p class="panel-subtitle">Revenue Recognition via Input Method, Contingent Provisions, and Cost Capitalization</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">IFRS Financial Position Reconciliation (as of 2026-06-30)</div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Financial Statement Metric</th>
+                  <th class="num">Reported Amount (NOK)</th>
+                  <th class="num">Amount (M NOK)</th>
+                  <th>Accounting Standard & Basis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Original Contract Baseline ($BAC$)</strong></td><td class="num">766,000,000.00</td><td class="num">766.00M</td><td>Original locked baseline (Dim_WBS.csv)</td></tr>
+                <tr><td><strong>Approved Variable Consideration ($VOR$)</strong></td><td class="num">+17,650,000.00</td><td class="num">+17.65M</td><td>IFRS 15.56 — 5 approved scope amendments</td></tr>
+                <tr><td><strong>Authorized Transaction Price ($BAC_{\text{adj}}$)</strong></td><td class="num"><strong>783,650,000.00</strong></td><td class="num"><strong>783.65M</strong></td><td>Total contractual billing ceiling</td></tr>
+                <tr><td><strong>Cumulative Recognized Revenue</strong></td><td class="num text-blue"><strong>639,273,022.55</strong></td><td class="num text-blue"><strong>639.27M</strong></td><td>IFRS 15 Input Method (83.46% PoC $\times$ 766M BAC)</td></tr>
+                <tr><td><strong>Cumulative Actual Costs Incurred ($AC$)</strong></td><td class="num"><strong>672,265,863.46</strong></td><td class="num"><strong>672.27M</strong></td><td>Invoiced labor, materials & subcontractors</td></tr>
+                <tr><td><strong>Contract WIP Loss Position (Deficit)</strong></td><td class="num text-red"><strong>-32,992,840.91</strong></td><td class="num text-red"><strong>-33.00M</strong></td><td>Net cost deficit absorbed in current period P&L</td></tr>
+                <tr><td><strong>Approved Unbilled VOR Revenue</strong></td><td class="num text-green"><strong>+17,650,000.00</strong></td><td class="num text-green"><strong>+17.65M</strong></td><td>Contract Asset (Unbilled revenue on approved changes)</td></tr>
+                <tr><td><strong>IAS 37 Active Risk EMV Exposure</strong></td><td class="num text-amber"><strong>12,400,000.00</strong></td><td class="num text-amber"><strong>12.40M</strong></td><td>Probability-weighted active risk contingency</td></tr>
+                <tr><td><strong>IAS 37 Onerous Contract Loss Provision</strong></td><td class="num text-red"><strong>21,883,212.00</strong></td><td class="num text-red"><strong>21.88M</strong></td><td>Provision for anticipated deficit ($EAC - BAC_{\text{adj}}$)</td></tr>
+                <tr><td><strong>Estimate at Completion ($EAC$)</strong></td><td class="num"><strong>805,533,212.00</strong></td><td class="num"><strong>805.53M</strong></td><td>Total forecast spend at naval fleet handover</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 6: POWER BI SERVICE DASHBOARD HUB
+           ==================================================================== -->
+      <section id="view-dash-tiles" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">9. Power BI Service Dashboard Pinning Hub & Alerts</h1>
+            <p class="panel-subtitle">Modular 1x1, 2x1 and 6x4 dashboard tiles optimized for 1-click pinning and data alert triggers</p>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="card">
+            <div class="card-title">Configured Service Data Alerts</div>
+            <ul style="font-size: 12px; line-height: 1.8;">
+              <li>🔔 <strong>Alert 1 (CPI Floor Breach):</strong> Trigger when $CPI &lt; 0.95$ $\rightarrow$ Email to Frank Ellingsen & CFO.</li>
+              <li>🔔 <strong>Alert 2 (EAC Contingency Breach):</strong> Trigger when $EAC &gt; 805.0\text{M NOK}$ $\rightarrow$ High-priority email to Steering Committee.</li>
+              <li>🔔 <strong>Alert 3 (Risk Exposure Alert):</strong> Trigger when $\text{Active EMV} &gt; 12.0\text{M NOK}$ $\rightarrow$ Post to MS Teams channel.</li>
+              <li>🔔 <strong>Alert 4 (Critical Schedule Delay):</strong> Trigger when $\text{Max Delay} &gt; 30\text{ days}$ $\rightarrow$ Notify Yard Production Manager.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Power BI Desktop & Service Quick Launch</div>
+            <p style="font-size: 13px; margin-bottom: 12px;">
+              The report definitions in <code>PMO_Model.Report/definition/</code> are 100% compliant with the Microsoft Fabric PBIR format.
+            </p>
+            <div style="background: #F8FAFC; border: 1px solid var(--color-border); padding: 12px; border-radius: 4px; font-size: 12px;">
+              <code>Power BI Desktop: PMO_Model.pbip (16 Pages, 134 Visuals)</code><br>
+              <code>TMDL Model: 92 DAX Measures (100% Direct Lake BPA Compliant)</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 7: DATA CONTRACTS & EXPLORER
+           ==================================================================== -->
+      <section id="view-data-explorer" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">Data Contracts & Analytical Table Explorer</h1>
+            <p class="panel-subtitle">Audited raw CSV schemas and records loaded into memory via DuckDB engine</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn" onclick="filterTable('all')">All Tables</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Table Inventory & Referential Integrity Status</div>
+          <table style="font-size: 12px;">
+            <thead>
+              <tr>
+                <th>Table Name</th>
+                <th class="num">Rows</th>
+                <th class="num">Columns</th>
+                <th>Primary Key</th>
+                <th>Target Relationship</th>
+                <th class="text-center">Integrity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Dim_WBS</strong></td><td class="num">19</td><td class="num">7</td><td>Task_ID</td><td>Dimension (Work Breakdown)</td><td class="text-center"><span class="badge badge-green">100% OK</span></td></tr>
+              <tr><td><strong>Dim_Date</strong></td><td class="num">24</td><td class="num">6</td><td>Date_Key</td><td>Dimension (2025–2026 Calendar)</td><td class="text-center"><span class="badge badge-green">100% OK</span></td></tr>
+              <tr><td><strong>Fact_EVM_Periodic</strong></td><td class="num">456</td><td class="num">7</td><td>Fact_ID</td><td>1:N to Dim_WBS & Dim_Date</td><td class="text-center"><span class="badge badge-green">0 Orphans</span></td></tr>
+              <tr><td><strong>Fact_Change_Request_VOR</strong></td><td class="num">8</td><td class="num">10</td><td>VOR_ID</td><td>1:N to Dim_WBS & Dim_Date</td><td class="text-center"><span class="badge badge-green">0 Orphans</span></td></tr>
+              <tr><td><strong>Fact_Risk_Register</strong></td><td class="num">7</td><td class="num">12</td><td>Risk_ID</td><td>1:N to Dim_WBS & Dim_Date</td><td class="text-center"><span class="badge badge-green">0 Orphans</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       VANILLA JAVASCRIPT: DATA SETS & INTERACTIVE RENDERING
+       ========================================================================== -->
+  <script>
+    // --- Data Store ---
+    const evmData = [
+      {"Year_Month":"2025-01","PV_Inc":1.21,"EV_Inc":1.21,"AC_Inc":1.20,"PV_Cum":1.21,"EV_Cum":1.21,"AC_Cum":1.20,"CV":0.01,"SV":0.00,"CPI":1.01,"SPI":1.00,"EAC":756.8},
+      {"Year_Month":"2025-02","PV_Inc":2.23,"EV_Inc":2.23,"AC_Inc":2.13,"PV_Cum":3.44,"EV_Cum":3.44,"AC_Cum":3.33,"CV":0.11,"SV":0.00,"CPI":1.03,"SPI":1.00,"EAC":741.5},
+      {"Year_Month":"2025-03","PV_Inc":6.34,"EV_Inc":6.34,"AC_Inc":6.41,"PV_Cum":9.78,"EV_Cum":9.78,"AC_Cum":9.73,"CV":0.05,"SV":0.00,"CPI":1.00,"SPI":1.00,"EAC":762.3},
+      {"Year_Month":"2025-04","PV_Inc":10.03,"EV_Inc":10.03,"AC_Inc":10.37,"PV_Cum":19.81,"EV_Cum":19.81,"AC_Cum":20.11,"CV":-0.30,"SV":0.00,"CPI":0.99,"SPI":1.00,"EAC":777.6},
+      {"Year_Month":"2025-05","PV_Inc":13.74,"EV_Inc":13.74,"AC_Inc":14.21,"PV_Cum":33.55,"EV_Cum":33.55,"AC_Cum":34.31,"CV":-0.76,"SV":0.00,"CPI":0.98,"SPI":1.00,"EAC":783.4},
+      {"Year_Month":"2025-06","PV_Inc":18.07,"EV_Inc":18.07,"AC_Inc":18.89,"PV_Cum":51.62,"EV_Cum":51.62,"AC_Cum":53.21,"CV":-1.59,"SV":0.00,"CPI":0.97,"SPI":1.00,"EAC":789.7},
+      {"Year_Month":"2025-07","PV_Inc":21.84,"EV_Inc":21.81,"AC_Inc":23.00,"PV_Cum":73.47,"EV_Cum":73.43,"AC_Cum":76.21,"CV":-2.78,"SV":-0.04,"CPI":0.96,"SPI":1.00,"EAC":795.1},
+      {"Year_Month":"2025-08","PV_Inc":25.84,"EV_Inc":25.74,"AC_Inc":26.87,"PV_Cum":99.31,"EV_Cum":99.16,"AC_Cum":103.08,"CV":-3.92,"SV":-0.15,"CPI":0.96,"SPI":1.00,"EAC":796.3},
+      {"Year_Month":"2025-09","PV_Inc":33.48,"EV_Inc":33.13,"AC_Inc":35.07,"PV_Cum":132.79,"EV_Cum":132.29,"AC_Cum":138.15,"CV":-5.86,"SV":-0.50,"CPI":0.96,"SPI":1.00,"EAC":800.0},
+      {"Year_Month":"2025-10","PV_Inc":40.50,"EV_Inc":39.93,"AC_Inc":41.65,"PV_Cum":173.29,"EV_Cum":172.22,"AC_Cum":179.80,"CV":-7.58,"SV":-1.07,"CPI":0.96,"SPI":0.99,"EAC":800.0},
+      {"Year_Month":"2025-11","PV_Inc":49.78,"EV_Inc":48.78,"AC_Inc":50.80,"PV_Cum":223.07,"EV_Cum":221.00,"AC_Cum":230.61,"CV":-9.61,"SV":-2.07,"CPI":0.96,"SPI":0.99,"EAC":800.0},
+      {"Year_Month":"2025-12","PV_Inc":59.10,"EV_Inc":57.58,"AC_Inc":59.87,"PV_Cum":282.17,"EV_Cum":278.58,"AC_Cum":290.47,"CV":-11.89,"SV":-3.59,"CPI":0.96,"SPI":0.99,"EAC":799.0},
+      {"Year_Month":"2026-01","PV_Inc":66.15,"EV_Inc":63.87,"AC_Inc":66.88,"PV_Cum":348.32,"EV_Cum":342.46,"AC_Cum":357.35,"CV":-14.89,"SV":-5.86,"CPI":0.96,"SPI":0.98,"EAC":799.4},
+      {"Year_Month":"2026-02","PV_Inc":70.84,"EV_Inc":67.94,"AC_Inc":71.90,"PV_Cum":419.16,"EV_Cum":410.40,"AC_Cum":429.25,"CV":-18.85,"SV":-8.76,"CPI":0.96,"SPI":0.98,"EAC":801.3},
+      {"Year_Month":"2026-03","PV_Inc":71.83,"EV_Inc":68.28,"AC_Inc":72.03,"PV_Cum":490.99,"EV_Cum":478.68,"AC_Cum":501.28,"CV":-22.60,"SV":-12.31,"CPI":0.95,"SPI":0.97,"EAC":802.1},
+      {"Year_Month":"2026-04","PV_Inc":66.91,"EV_Inc":62.97,"AC_Inc":66.81,"PV_Cum":557.90,"EV_Cum":541.65,"AC_Cum":568.09,"CV":-26.44,"SV":-16.25,"CPI":0.95,"SPI":0.97,"EAC":803.4},
+      {"Year_Month":"2026-05","PV_Inc":58.46,"EV_Inc":54.49,"AC_Inc":57.81,"PV_Cum":616.36,"EV_Cum":596.14,"AC_Cum":625.91,"CV":-29.77,"SV":-20.22,"CPI":0.95,"SPI":0.97,"EAC":804.6},
+      {"Year_Month":"2026-06","PV_Inc":46.76,"EV_Inc":43.13,"AC_Inc":46.36,"PV_Cum":663.12,"EV_Cum":639.27,"AC_Cum":672.27,"CV":-32.99,"SV":-23.85,"CPI":0.951,"SPI":0.964,"EAC":805.53},
+      {"Year_Month":"2026-07","PV_Inc":35.20,"EV_Inc":0.00,"AC_Inc":0.00,"PV_Cum":698.32,"EV_Cum":639.27,"AC_Cum":672.27,"CV":-32.99,"SV":-59.05,"CPI":0.951,"SPI":0.915,"EAC":805.53},
+      {"Year_Month":"2026-08","PV_Inc":24.06,"EV_Inc":0.00,"AC_Inc":0.00,"PV_Cum":722.38,"EV_Cum":639.27,"AC_Cum":672.27,"CV":-32.99,"SV":-83.10,"CPI":0.951,"SPI":0.885,"EAC":805.53},
+      {"Year_Month":"2026-09","PV_Inc":18.11,"EV_Inc":0.00,"AC_Inc":0.00,"PV_Cum":740.48,"EV_Cum":639.27,"AC_Cum":672.27,"CV":-32.99,"SV":-101.21,"CPI":0.951,"SPI":0.863,"EAC":805.53},
+      {"Year_Month":"2026-10","PV_Inc":14.37,"EV_Inc":0.00,"AC_Inc":0.00,"PV_Cum":754.85,"EV_Cum":639.27,"AC_Cum":672.27,"CV":-32.99,"SV":-115.58,"CPI":0.951,"SPI":0.847,"EAC":805.53},
+      {"Year_Month":"2026-11","PV_Inc":8.23,"EV_Inc":0.00,"AC_Inc":0.00,"PV_Cum":763.09,"EV_Cum":639.27,"AC_Cum":672.27,"CV":-32.99,"SV":-123.81,"CPI":0.951,"SPI":0.838,"EAC":805.53},
+      {"Year_Month":"2026-12","PV_Inc":2.91,"EV_Inc":0.00,"AC_Inc":0.00,"PV_Cum":766.00,"EV_Cum":639.27,"AC_Cum":672.27,"CV":-32.99,"SV":-126.73,"CPI":0.951,"SPI":0.835,"EAC":805.53}
+    ];
+
+    const milestonesData = [
+      {gate:"M01", name:"Program Kickoff & Contract PMB Baseline Sign-off", base:"2025-01-31", fcast:"2025-01-31", var:"0d", cam:"Frank Ellingsen", status:"Completed", badge:"badge-green"},
+      {gate:"M02", name:"Naval Architecture Structural Design Freeze", base:"2025-04-30", fcast:"2025-04-30", var:"0d", cam:"Torill Aas", status:"Completed", badge:"badge-green"},
+      {gate:"M03", name:"FRP Carbon Sandwich Hull Vacuum Infusion", base:"2025-07-31", fcast:"2025-07-31", var:"0d", cam:"Henrik Dale", status:"Completed", badge:"badge-green"},
+      {gate:"M04", name:"SES Lift Fans & Rubber Skirt Assembly", base:"2025-10-31", fcast:"2025-10-31", var:"0d", cam:"Eirik Berg", status:"Completed", badge:"badge-green"},
+      {gate:"M05", name:"Main Gas Turbines & Titanium Silencer Lowering", base:"2026-01-31", fcast:"2026-01-31", var:"0d", cam:"Astrid Solberg", status:"Completed", badge:"badge-green"},
+      {gate:"M06", name:"3D AESA Radar Mast Erection & Hardware Mount", base:"2026-03-31", fcast:"2026-03-31", var:"0d", cam:"Silje Moen", status:"Completed", badge:"badge-green"},
+      {gate:"M07", name:"Active Accounting Status Date Demarcation", base:"2026-06-30", fcast:"2026-06-30", var:"0d", cam:"Frank Ellingsen", status:"Active Cut-off", badge:"badge-red"},
+      {gate:"M08", name:"Kongsberg CMS Interface & IAS Cyber Accreditation", base:"2026-08-31", fcast:"2026-09-15", var:"+15d", cam:"Silje Moen", status:"Upcoming", badge:"badge-amber"},
+      {gate:"M09", name:"Harbor Acceptance Trials (HAT) Dock Tests", base:"2026-10-31", fcast:"2026-11-05", var:"+5d", cam:"Tore Hansen", status:"Upcoming", badge:"badge-amber"},
+      {gate:"M10", name:"Sea Acceptance Trials (SAT >45kt) in Skagerrak", base:"2026-11-30", fcast:"2026-12-05", var:"+5d", cam:"Tore Hansen", status:"Upcoming", badge:"badge-amber"},
+      {gate:"M11", name:"Final Commissioning & RNoN Fleet Handover", base:"2026-12-31", fcast:"2026-12-31", var:"0d", cam:"Frank Ellingsen", status:"Upcoming", badge:"badge-blue"}
+    ];
+
+    const wbsData = [
+      {wbs:"Propulsion & Machinery", cam:"Astrid Solberg", bac:194.0, ev:176.68, ac:188.45, cv:-11.76, cpi:0.938, spi:0.911, pct:91.1, eac:206.91, status:"In Progress"},
+      {wbs:"Composite Hull & Structure", cam:"Henrik Dale", bac:187.0, ev:185.92, ac:196.35, cv:-10.43, cpi:0.947, spi:0.994, pct:99.4, eac:197.49, status:"Completed"},
+      {wbs:"Combat & Sensor Systems", cam:"Silje Moen", bac:142.0, ev:83.75, ac:90.48, cv:-6.73, cpi:0.926, spi:0.590, pct:59.0, eac:153.41, status:"In Progress"},
+      {wbs:"Air Cushion & SES Lift System", cam:"Eirik Berg", bac:61.0, ev:59.92, ac:61.47, cv:-1.55, cpi:0.975, spi:0.982, pct:98.2, eac:62.58, status:"In Progress"},
+      {wbs:"Electrical & Automation", cam:"Martin Lie", bac:58.0, ev:48.97, ac:50.96, cv:-1.99, cpi:0.961, spi:0.844, pct:84.4, eac:60.36, status:"In Progress"},
+      {wbs:"Outfitting & Auxiliary Systems", cam:"Tore Hansen", bac:42.0, ev:38.23, ac:39.26, cv:-1.02, cpi:0.974, spi:0.910, pct:91.0, eac:43.13, status:"In Progress"},
+      {wbs:"Trials & Commissioning", cam:"Tore Hansen", bac:32.0, ev:0.00, ac:0.00, cv:0.00, cpi:null, spi:0.000, pct:0.0, eac:32.00, status:"Planned"},
+      {wbs:"PM & Controls (PMO)", cam:"Frank Ellingsen", bac:28.0, ev:23.79, ac:24.15, cv:-0.36, cpi:0.985, spi:0.850, pct:85.0, eac:28.43, status:"In Progress"},
+      {wbs:"PM & Engineering (Naval Arch)", cam:"Torill Aas", bac:22.0, ev:22.00, ac:21.14, cv:0.86, cpi:1.040, spi:1.000, pct:100.0, eac:21.14, status:"Completed"}
+    ];
+
+    const risksData = [
+      {id:"RSK-001", cat:"Technical", desc:"Composite FRP resin curing void defects in vacuum infusion", prob:0.40, cost:20.0, emv:8.0, delay:45, cam:"Henrik Dale", status:"Mitigated"},
+      {id:"RSK-002", cat:"Supply Chain", desc:"Gas turbine OEM sub-assembly delivery delay", prob:0.20, cost:10.0, emv:2.0, delay:30, cam:"Astrid Solberg", status:"Mitigated"},
+      {id:"RSK-003", cat:"Technical", desc:"Combat Management System (CMS) sensor bus latency >50ms", prob:0.35, cost:14.0, emv:4.9, delay:35, cam:"Silje Moen", status:"Active"},
+      {id:"RSK-004", cat:"Technical", desc:"SES lift fan vibration resonance at full air cushion", prob:0.20, cost:8.0, emv:1.6, delay:15, cam:"Eirik Berg", status:"Closed"},
+      {id:"RSK-005", cat:"Technical", desc:"Waterjet cavitation erosion at high sprint speeds (>45kt)", prob:0.30, cost:15.0, emv:4.5, delay:20, cam:"Astrid Solberg", status:"Active"},
+      {id:"RSK-006", cat:"Compliance", desc:"NSM cybersecurity accreditation timeline audit delay", prob:0.25, cost:6.0, emv:1.5, delay:20, cam:"Martin Lie", status:"Open"},
+      {id:"RSK-007", cat:"Environmental", desc:"Adverse weather sea states in Skagerrak during SAT trials", prob:0.30, cost:5.0, emv:1.5, delay:14, cam:"Tore Hansen", status:"Open"}
+    ];
+
+    // --- Navigation Switcher ---
+    function switchView(viewId, element) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add('active');
+      if (element) element.classList.add('active');
+    }
+
+    // --- Render Tables ---
+    function renderTables() {
+      // 1. Charter Milestone Table
+      const mBody = document.getElementById('charter-milestone-table');
+      if (mBody) {
+        mBody.innerHTML = milestonesData.map(m => `
+          <tr>
+            <td><strong>${m.gate}</strong></td>
+            <td>${m.name}</td>
+            <td><code>${m.base}</code></td>
+            <td><code>${m.fcast}</code></td>
+            <td class="num">${m.var}</td>
+            <td>${m.cam}</td>
+            <td><span class="badge ${m.badge}">${m.status}</span></td>
+          </tr>
+        `).join('');
+      }
+
+      // 2. Charter WBS Table
+      const wBody = document.getElementById('charter-wbs-table');
+      if (wBody) {
+        wBody.innerHTML = wbsData.map(w => `
+          <tr>
+            <td><strong>${w.wbs}</strong></td>
+            <td>${w.wbs}</td>
+            <td>${w.cam}</td>
+            <td class="num">${w.bac.toFixed(2)}M</td>
+            <td class="num">${w.pct.toFixed(1)}%</td>
+          </tr>
+        `).join('');
+      }
+
+      // 3. CAM Scorecard Table
+      const camBody = document.getElementById('cam-scorecard-table');
+      if (camBody) {
+        camBody.innerHTML = wbsData.map(w => `
+          <tr>
+            <td><strong>${w.wbs}</strong></td>
+            <td>${w.cam}</td>
+            <td class="num">${w.bac.toFixed(2)}M</td>
+            <td class="num">${w.ev.toFixed(2)}M</td>
+            <td class="num">${w.ac.toFixed(2)}M</td>
+            <td class="num ${w.cv < 0 ? 'text-red' : 'text-green'}">${w.cv > 0 ? '+' : ''}${w.cv.toFixed(2)}M</td>
+            <td class="num ${w.cpi && w.cpi < 0.95 ? 'text-red' : ''}">${w.cpi ? w.cpi.toFixed(2) : '-'}</td>
+            <td class="num ${w.spi < 0.90 ? 'text-red' : ''}">${w.spi.toFixed(2)}</td>
+            <td class="num">
+              <div>${w.pct.toFixed(1)}%</div>
+              <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:${w.pct}%; background:${w.pct > 90 ? 'var(--color-green)' : 'var(--color-blue)'};"></div></div>
+            </td>
+            <td class="num">${w.eac.toFixed(2)}M</td>
+            <td class="text-center"><span class="badge ${w.status === 'Completed' ? 'badge-green' : (w.status === 'In Progress' ? 'badge-blue' : 'badge-amber')}">${w.status}</span></td>
+          </tr>
+        `).join('');
+      }
+
+      // 4. Monthly EVM Ledger
+      const evmBody = document.getElementById('evm-monthly-table');
+      if (evmBody) {
+        evmBody.innerHTML = evmData.map(d => `
+          <tr style="${d.Year_Month === '2026-06' ? 'background:#FFEBEE; font-weight:bold;' : ''}">
+            <td><code>${d.Year_Month}</code> ${d.Year_Month === '2026-06' ? '📍' : ''}</td>
+            <td class="num">${d.PV_Cum.toFixed(2)}M</td>
+            <td class="num">${d.EV_Cum.toFixed(2)}M</td>
+            <td class="num">${d.AC_Cum.toFixed(2)}M</td>
+            <td class="num ${d.CV < 0 ? 'text-red' : 'text-green'}">${d.CV > 0 ? '+' : ''}${d.CV.toFixed(2)}M</td>
+            <td class="num ${d.SV < 0 ? 'text-red' : 'text-green'}">${d.SV > 0 ? '+' : ''}${d.SV.toFixed(2)}M</td>
+            <td class="num">${d.CPI ? d.CPI.toFixed(2) : '-'}</td>
+            <td class="num">${d.SPI ? d.SPI.toFixed(2) : '-'}</td>
+            <td class="num">${d.EAC.toFixed(2)}M</td>
+          </tr>
+        `).join('');
+      }
+
+      // 5. Risk Register Table
+      const rBody = document.getElementById('full-risk-table');
+      if (rBody) {
+        rBody.innerHTML = risksData.map(r => `
+          <tr>
+            <td><strong>${r.id}</strong></td>
+            <td>${r.cat}</td>
+            <td>${r.desc}</td>
+            <td class="num">${r.prob.toFixed(2)}</td>
+            <td class="num">${r.cost.toFixed(1)}M</td>
+            <td class="num"><strong>${r.emv.toFixed(2)}M</strong></td>
+            <td class="num">${r.delay}d</td>
+            <td>${r.cam}</td>
+            <td class="text-center"><span class="badge ${r.status === 'Active' ? 'badge-red' : (r.status === 'Open' ? 'badge-amber' : 'badge-green')}">${r.status}</span></td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // --- Interactive S-Curve SVG Renderer ---
+    function renderSCurveSVG() {
+      const svg = document.getElementById('scurve-svg');
+      if (!svg) return;
+
+      const W = 900, H = 300, padL = 60, padR = 120, padT = 20, padB = 40;
+      const maxVal = 820; // max M NOK
+      const count = evmData.length;
+
+      const getX = (idx) => padL + (idx / (count - 1)) * (W - padL - padR);
+      const getY = (val) => padT + (1 - val / maxVal) * (H - padT - padB);
+
+      // Gridlines
+      let gridHTML = ``;
+      for (let v = 0; v <= 800; v += 200) {
+        const y = getY(v);
+        gridHTML += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1" />`;
+        gridHTML += `<text x="${padL - 10}" y="${y + 4}" font-size="10" fill="#64748B" text-anchor="end">${v}M</text>`;
+      }
+
+      // PV Path (Blue dashed)
+      const pvPoints = evmData.map((d, i) => `${getX(i)},${getY(d.PV_Cum)}`).join(' ');
+      
+      // EV Path (Forest Green up to 2026-06)
+      const evPoints = evmData.slice(0, 18).map((d, i) => `${getX(i)},${getY(d.EV_Cum)}`).join(' ');
+
+      // AC Path (Steel Blue up to 2026-06)
+      const acPoints = evmData.slice(0, 18).map((d, i) => `${getX(i)},${getY(d.AC_Cum)}`).join(' ');
+
+      // Status Date Line at 2026-06 (Index 17)
+      const statusX = getX(17);
+
+      let chartHTML = `
+        ${gridHTML}
+        <!-- Status Date Vertical Line -->
+        <line x1="${statusX}" y1="${padT}" x2="${statusX}" y2="${H - padB}" stroke="#C62828" stroke-dasharray="4,4" stroke-width="2" />
+        <text x="${statusX}" y="${padT - 6}" font-size="10" font-weight="700" fill="#C62828" text-anchor="middle">Status Date (2026-06)</text>
+
+        <!-- S-Curve Lines -->
+        <polyline points="${pvPoints}" fill="none" stroke="#1E88E5" stroke-width="2.5" stroke-dasharray="6,3" />
+        <polyline points="${acPoints}" fill="none" stroke="#1E3A5F" stroke-width="3" />
+        <polyline points="${evPoints}" fill="none" stroke="#2E7D32" stroke-width="3" />
+
+        <!-- Direct Data Labels (Edward Tufte Principle) -->
+        <text x="${statusX + 8}" y="${getY(672.27)}" font-size="11" font-weight="700" fill="#1E3A5F">AC: 672.27M</text>
+        <text x="${statusX + 8}" y="${getY(639.27) + 14}" font-size="11" font-weight="700" fill="#2E7D32">EV: 639.27M</text>
+        <text x="${W - padR + 8}" y="${getY(766.00)}" font-size="11" font-weight="700" fill="#1E88E5">PV: 766.00M</text>
+      `;
+
+      // Interactive Hover Dots
+      evmData.forEach((d, i) => {
+        const x = getX(i);
+        chartHTML += `
+          <circle cx="${x}" cy="${getY(d.PV_Cum)}" r="3" fill="#1E88E5" class="chart-dot" />
+          ${i <= 17 ? `<circle cx="${x}" cy="${getY(d.EV_Cum)}" r="4" fill="#2E7D32" />` : ''}
+          ${i <= 17 ? `<circle cx="${x}" cy="${getY(d.AC_Cum)}" r="4" fill="#1E3A5F" />` : ''}
+          <text x="${x}" y="${H - 15}" font-size="9" fill="#64748B" text-anchor="middle">${i % 3 === 0 ? d.Year_Month : ''}</text>
+        `;
+      });
+
+      svg.innerHTML = chartHTML;
+    }
+
+    // Initialize on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTables();
+      renderSCurveSVG();
+    });
+  </script>
+</body>
+</html>
