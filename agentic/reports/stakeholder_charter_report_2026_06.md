@@ -1,6 +1,6 @@
 # Project Charter & Stakeholder EVM Performance Report
 ### Skjold-Class Stealth Fast Patrol MTB Lifetime Extension & Upgrade Program
-**Generated:** 2026-08-17 20:02:33 | **Accounting Status Date:** 2026-06-30 (Period 2026-06)
+**Generated:** 2026-08-17 20:09:31 | **Accounting Status Date:** 2026-06-30 (Period 2026-06)
 
 ---
 
