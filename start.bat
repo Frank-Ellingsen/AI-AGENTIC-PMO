@@ -1,9 +1,9 @@
 @echo off
-title AI Agentic PMO - Interactive Control Center
+title AI Agentic PMO & Financial Controlling - Autonomous Ingestion Hub
 cls
 echo ==============================================================================
-echo Launching AI Agentic PMO ^& Project Controlling Wizard...
-echo Lead Project Controller: Frank Ellingsen
+echo Launching AI Agentic PMO Autonomous Ingestion Hub...
+echo Candidate ^& Controller: Frank Ellingsen
 echo ==============================================================================
-python pmo_wizard.py
+python START_AI_PMO.py
 pause

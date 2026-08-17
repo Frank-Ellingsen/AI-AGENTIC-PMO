@@ -1,8 +1,105 @@
 # ==============================================================================
 # Git Ignore Configuration: AI Agentic PMO & Project Controlling Platform
+# Author: Frank Ellingsen
 # ==============================================================================
 
-# Python Bytecode & Virtual Environments
+# ------------------------------------------------------------------------------
+# 1. Specific Company Cases & Customized Verticals (Local Only)
+# ------------------------------------------------------------------------------
+
+# Skagerak Kraft AS
+Skagerak_BackOffice.*
+Skagerak_BackOffice/
+agentic/*skagerak*
+agentic/reports/Skagerak_*
+raw_csv/skagerak/
+
+# Stadler Service Norway AS
+Stadler_Operations.*
+Stadler_Operations/
+agentic/*stadler*
+agentic/reports/Stadler_*
+raw_csv/stadler/
+
+# Sola kommune
+Sola_Kommune_Okonomi.*
+Sola_Kommune_Okonomi/
+agentic/*sola*
+agentic/reports/Sola_*
+raw_csv/sola_kommune/
+
+# MacGregor (OSD)
+MacGregor_Project_Analytics.*
+MacGregor_Project_Analytics/
+agentic/*macgregor*
+agentic/reports/MacGregor_*
+raw_csv/macgregor/
+
+# IZOMAX AS
+Izomax_Project_Control.*
+Izomax_Project_Control/
+agentic/*izomax*
+agentic/reports/Izomax_*
+raw_csv/izomax/
+
+# Mesta AS (Driftskontrakt Agder)
+Mesta_Driftskontrakt_Agder.*
+Mesta_Driftskontrakt_Agder/
+agentic/*mesta*
+agentic/reports/Mesta_*
+raw_csv/mesta/
+
+# Umoe Mandal AS
+Umoe_Mandal_Project_Analytics.*
+Umoe_Mandal_Project_Analytics/
+agentic/*umoe*
+agentic/reports/Umoe_Mandal_*
+raw_csv/umoe/
+
+# Stavanger kommune (Faktura)
+Stavanger_Kommune_Faktura.*
+Stavanger_Kommune_Faktura/
+agentic/*stavanger_faktura*
+agentic/reports/Stavanger_*
+raw_csv/stavanger_faktura/
+
+# Kongsberg Maritime (Energy & Control)
+Kongsberg_Maritime_Project_Analytics.*
+Kongsberg_Maritime_Project_Analytics/
+agentic/*kongsberg_master_pipeline.py
+agentic/*kongsberg_data_generator.py
+agentic/*kongsberg_duckdb_validator.py
+agentic/*kongsberg_semantic_model.py
+agentic/*kongsberg_pbir_report.py
+agentic/*kongsberg_executive_exporter.py
+agentic/reports/Kongsberg_Maritime_*
+raw_csv/kongsberg/
+
+# Solvang ASA (Gas Shipping Fleet)
+Solvang_Fleet_Analytics.*
+Solvang_Fleet_Analytics/
+agentic/*solvang*
+agentic/reports/Solvang_*
+raw_csv/solvang/
+
+# Kongsberg Discovery (Horten HQ)
+Kongsberg_Discovery_Project_Analytics.*
+Kongsberg_Discovery_Project_Analytics/
+agentic/*kongsberg_discovery*
+agentic/reports/Kongsberg_Discovery_*
+raw_csv/kongsberg_discovery/
+
+# Specific Case Intelligence Dossiers & Local Caches
+*dossier.md
+*.db
+agentic/reports/*.db
+
+# Custom Project Case Directories (Keep 02_new_project_template)
+projects/01_skjold_class_corvette/
+
+# ------------------------------------------------------------------------------
+# 2. Python Bytecode & Virtual Environments
+# ------------------------------------------------------------------------------
 __pycache__/
 *.py[cod]
 *$py.class
@@ -32,7 +129,9 @@ ENV/
 env.bak/
 venv.bak/
 
-# Testing, Profiling & Notebook Caches
+# ------------------------------------------------------------------------------
+# 3. Testing, Profiling & Notebook Caches
+# ------------------------------------------------------------------------------
 .pytest_cache/
 .coverage
 htmlcov/
@@ -42,7 +141,9 @@ htmlcov/
 .ipynb_checkpoints
 */.ipynb_checkpoints/*
 
-# Power BI Local User Settings & In-Memory Caches
+# ------------------------------------------------------------------------------
+# 4. Power BI Local User Settings & In-Memory Caches
+# ------------------------------------------------------------------------------
 *.tmp
 **/localSettings.json
 **/.pbi/localSettings.json
@@ -50,7 +151,9 @@ htmlcov/
 **/*.abf
 **/*.pbi/localSettings.json
 
-# OS Artifacts & System Files
+# ------------------------------------------------------------------------------
+# 5. OS Artifacts & System Files
+# ------------------------------------------------------------------------------
 .DS_Store
 .DS_Store?
 ._*
@@ -60,13 +163,17 @@ ehthumbs.db
 Thumbs.db
 Desktop.ini
 
-# IDE & Editor Temporary Files (keep .vscode/tasks.json & settings.json)
+# ------------------------------------------------------------------------------
+# 6. IDE & Editor Temporary Files
+# ------------------------------------------------------------------------------
 .idea/
 *.swp
 *.swo
 *~
 
-# Logs & Runtime Dumps
+# ------------------------------------------------------------------------------
+# 7. Logs & Runtime Dumps
+# ------------------------------------------------------------------------------
 *.log
 npm-debug.log*
 yarn-debug.log*

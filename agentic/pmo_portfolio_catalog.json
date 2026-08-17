@@ -1,0 +1,114 @@
+{
+  "domains": [
+    {
+      "id": "skagerak",
+      "name": "Skagerak Kraft AS",
+      "role": "R\u00e5dgiver Back Office",
+      "sector": "Energy & Hydropower Trading",
+      "pbip": "Skagerak_BackOffice.pbip",
+      "csv_dir": "raw_csv/skagerak",
+      "pipeline": "agentic/00_skagerak_master_pipeline.py",
+      "dossier": "skagerak_backoffice_dossier.md"
+    },
+    {
+      "id": "stadler",
+      "name": "Stadler Service Norway AS",
+      "role": "Operations Analyst",
+      "sector": "Railway Rolling Stock Maintenance (WLC)",
+      "pbip": "Stadler_Operations.pbip",
+      "csv_dir": "raw_csv/stadler",
+      "pipeline": "agentic/stadler_master_pipeline.py",
+      "dossier": "stadler_operations_analyst_dossier.md"
+    },
+    {
+      "id": "sola",
+      "name": "Sola kommune",
+      "role": "\u00d8konomir\u00e5dgiver",
+      "sector": "Municipal Finance & KOSTRA",
+      "pbip": "Sola_Kommune_Okonomi.pbip",
+      "csv_dir": "raw_csv/sola_kommune",
+      "pipeline": "agentic/sola_master_pipeline.py",
+      "dossier": "sola_okonomiradgiver_dossier.md"
+    },
+    {
+      "id": "macgregor",
+      "name": "MacGregor (OSD)",
+      "role": "Project Planner",
+      "sector": "Offshore Marine & Subsea Cranes",
+      "pbip": "MacGregor_Project_Analytics.pbip",
+      "csv_dir": "raw_csv/macgregor",
+      "pipeline": "agentic/macgregor_master_pipeline.py",
+      "dossier": "macgregor_project_planner_dossier.md"
+    },
+    {
+      "id": "izomax",
+      "name": "IZOMAX AS",
+      "role": "Project Controller",
+      "sector": "Live Pipeline Isolation & AOGV Technology",
+      "pbip": "Izomax_Project_Control.pbip",
+      "csv_dir": "raw_csv/izomax",
+      "pipeline": "agentic/izomax_master_pipeline.py",
+      "dossier": "izomax_project_controller_dossier.md"
+    },
+    {
+      "id": "mesta",
+      "name": "Mesta AS",
+      "role": "Prosjektst\u00f8tte (Driftskontrakt Agder)",
+      "sector": "Road Infrastructure Maintenance",
+      "pbip": "Mesta_Driftskontrakt_Agder.pbip",
+      "csv_dir": "raw_csv/mesta",
+      "pipeline": "agentic/mesta_master_pipeline.py",
+      "dossier": "mesta_prosjektstotte_dossier.md"
+    },
+    {
+      "id": "umoe",
+      "name": "Umoe Mandal AS",
+      "role": "Prosjekt Controller",
+      "sector": "Naval Defense & Advanced Composite Shipyard",
+      "pbip": "Umoe_Mandal_Project_Analytics.pbip",
+      "csv_dir": "raw_csv/umoe",
+      "pipeline": "agentic/umoe_master_pipeline.py",
+      "dossier": "umoe_mandal_project_controller_dossier.md"
+    },
+    {
+      "id": "stavanger_faktura",
+      "name": "Stavanger kommune",
+      "role": "R\u00e5dgiver faktura (Herbarium)",
+      "sector": "Municipal AP, EHF 3.0 & Cloud ERP",
+      "pbip": "Stavanger_Kommune_Faktura.pbip",
+      "csv_dir": "raw_csv/stavanger_faktura",
+      "pipeline": "agentic/stavanger_faktura_master_pipeline.py",
+      "dossier": "stavanger_radgiver_faktura_dossier.md"
+    },
+    {
+      "id": "kongsberg_maritime",
+      "name": "Kongsberg Maritime",
+      "role": "Project Controller (Energy & Control)",
+      "sector": "Marine Energy, Hybrid ESS & Automation",
+      "pbip": "Kongsberg_Maritime_Project_Analytics.pbip",
+      "csv_dir": "raw_csv/kongsberg",
+      "pipeline": "agentic/kongsberg_master_pipeline.py",
+      "dossier": "kongsberg_maritime_project_controller_dossier.md"
+    },
+    {
+      "id": "solvang",
+      "name": "Solvang ASA",
+      "role": "Controller",
+      "sector": "Gas Shipping Fleet (VLGC/LGC), TCE & OPEX",
+      "pbip": "Solvang_Fleet_Analytics.pbip",
+      "csv_dir": "raw_csv/solvang",
+      "pipeline": "agentic/solvang_master_pipeline.py",
+      "dossier": "solvang_controller_dossier.md"
+    },
+    {
+      "id": "kongsberg_discovery",
+      "name": "Kongsberg Discovery",
+      "role": "Project Controller (Horten HQ)",
+      "sector": "Ocean Space Robotics (HUGIN), Hydroacoustics & EVM",
+      "pbip": "Kongsberg_Discovery_Project_Analytics.pbip",
+      "csv_dir": "raw_csv/kongsberg_discovery",
+      "pipeline": "agentic/kongsberg_discovery_master_pipeline.py",
+      "dossier": "kongsberg_discovery_project_controller_dossier.md"
+    }
+  ]
+}
