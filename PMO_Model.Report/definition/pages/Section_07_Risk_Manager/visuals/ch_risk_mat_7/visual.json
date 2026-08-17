@@ -1,0 +1,118 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "ch_risk_mat_7",
+  "position": {
+    "x": 20,
+    "y": 145,
+    "z": 10,
+    "width": 620,
+    "height": 285
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Risk_Register"
+                    }
+                  },
+                  "Property": "Risk_ID"
+                }
+              },
+              "queryRef": "Fact_Risk_Register.Risk_ID"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Risk_Register"
+                    }
+                  },
+                  "Property": "Risk_Category"
+                }
+              },
+              "queryRef": "Fact_Risk_Register.Risk_Category"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Risk_Register"
+                    }
+                  },
+                  "Property": "Probability_Score"
+                }
+              },
+              "queryRef": "Fact_Risk_Register.Probability_Score"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Risk_Register"
+                    }
+                  },
+                  "Property": "Cost_Impact_Expected"
+                }
+              },
+              "queryRef": "Fact_Risk_Register.Cost_Impact_Expected"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total_EMV"
+                }
+              },
+              "queryRef": "_Measures.Total_EMV"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

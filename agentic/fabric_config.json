@@ -1,0 +1,31 @@
+{
+  "project": "Skjold-Class Stealth Fast Patrol MTB PMO Analytics",
+  "capacity": {
+    "name": "Trial-20260802T205429Z-A6FDygFWGke9TvRGww4Qig",
+    "id": "66E89171-F464-4156-B62F-7D09D9FD6D34",
+    "sku": "FTL64",
+    "region": "East US",
+    "status": "Active"
+  },
+  "workspace": {
+    "name": "PMO_Analytics",
+    "id": "b499100a-0bb4-4e60-962e-6c066a392bc6",
+    "xmlaEndpoint": "powerbi://api.powerbi.com/v1.0/myorg/PMO_Analytics",
+    "storageFormat": "Small semantic model storage format"
+  },
+  "identity": {
+    "workspaceIdentityId": "8847b4fd-4764-4b65-bc40-906e8cb90313",
+    "appId": "23360263-a15f-4970-8e7d-b2a0ef2a7837",
+    "state": "Active",
+    "authorizedUser": "Frank Ellingsen"
+  },
+  "lakehouse": {
+    "name": "pmo_evm",
+    "id": "CC1B34D7-B743-4ABA-8C6D-19753DA382E6",
+    "schema": "dbo"
+  },
+  "semanticModel": {
+    "name": "PMO_Model",
+    "mode": "DirectLake"
+  }
+}

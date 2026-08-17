@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "c_rwgt7",
+  "position": {
+    "x": 1010,
+    "y": 64,
+    "z": 5,
+    "width": 250,
+    "height": 72
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Risk_Exposure_RAG_Badge"
+                }
+              },
+              "queryRef": "_Measures.Risk_Exposure_RAG_Badge"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

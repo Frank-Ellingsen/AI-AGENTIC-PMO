@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "tbl_client_milestones",
+  "position": {
+    "x": 20,
+    "y": 450,
+    "z": 20,
+    "width": 1240,
+    "height": 255
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_WBS"
+                    }
+                  },
+                  "Property": "WBS_Code"
+                }
+              },
+              "queryRef": "Dim_WBS.WBS_Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_WBS"
+                    }
+                  },
+                  "Property": "WBS_L1"
+                }
+              },
+              "queryRef": "Dim_WBS.WBS_L1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_WBS"
+                    }
+                  },
+                  "Property": "Task_Name"
+                }
+              },
+              "queryRef": "Dim_WBS.Task_Name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "BAC"
+                }
+              },
+              "queryRef": "_Measures.BAC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Adjusted_BAC_with_VOR"
+                }
+              },
+              "queryRef": "_Measures.Adjusted_BAC_with_VOR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "EV_Cumulative"
+                }
+              },
+              "queryRef": "_Measures.EV_Cumulative"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Physical_Progress_%"
+                }
+              },
+              "queryRef": "_Measures.Physical_Progress_%"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Project_Health_Badge"
+                }
+              },
+              "queryRef": "_Measures.Project_Health_Badge"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "c_pc_time",
+  "position": {
+    "x": 485,
+    "y": 64,
+    "z": 3,
+    "width": 255,
+    "height": 72
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Project_Charter_Timeline"
+                }
+              },
+              "queryRef": "_Measures.Project_Charter_Timeline"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

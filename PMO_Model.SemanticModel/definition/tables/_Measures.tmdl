@@ -1,0 +1,689 @@
+table _Measures
+	lineageTag: 00000000-0000-0000-0000-000000000001
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 00000000-0000-0000-0000-000000000002
+		summarizeBy: none
+		sourceColumn: Column1
+
+	/// Budget at Completion (BAC) representing the total baseline cost budget across all WBS work packages.
+	measure 'BAC' = SUM('Dim_WBS'[TBC])
+		formatString: #,0 "NOK"
+		displayFolder: 01 – EVM Core
+
+	/// Planned Value (PV) for the selected reporting period.
+	measure 'PV' = SUM('Fact_EVM_Periodic'[PV_Incremental])
+		formatString: #,0 "NOK"
+		displayFolder: 01 – EVM Core
+
+	/// Earned Value (EV) calculated for the selected reporting period based on physical work completed.
+	measure 'EV' = SUM('Fact_EVM_Periodic'[EV_Calculated])
+		formatString: #,0 "NOK"
+		displayFolder: 01 – EVM Core
+
+	/// Actual Cost (AC) incurred during the selected reporting period.
+	measure 'AC' = SUM('Fact_EVM_Periodic'[AC_Incremental])
+		formatString: #,0 "NOK"
+		displayFolder: 01 – EVM Core
+
+	/// Cumulative Planned Value (PV) from project inception up to the current reporting period.
+	measure 'PV_Cumulative' = ```
+		VAR _MaxDateKey = MAX('Dim_Date'[Date_Key])
+		RETURN
+			CALCULATE(
+				SUM('Fact_EVM_Periodic'[PV_Incremental]),
+				FILTER(
+					ALL('Dim_Date'[Date_Key]),
+					'Dim_Date'[Date_Key] <= _MaxDateKey
+				)
+			)
+		```
+		formatString: #,0 "NOK"
+		displayFolder: 01 – EVM Core
+
+	/// Cumulative Earned Value (EV) representing total physical progress achieved to date.
+	measure 'EV_Cumulative' = ```
+		VAR _MaxDateKey = MAX('Dim_Date'[Date_Key])
+		RETURN
+			CALCULATE(
+				SUM('Fact_EVM_Periodic'[EV_Calculated]),
+				FILTER(
+					ALL('Dim_Date'[Date_Key]),
+					'Dim_Date'[Date_Key] <= _MaxDateKey
+				)
+			)
+		```
+		formatString: #,0 "NOK"
+		displayFolder: 01 – EVM Core
+
+	/// Cumulative Actual Cost (AC) representing total expenditure booked up to the reporting date.
+	measure 'AC_Cumulative' = ```
+		VAR _MaxDateKey = MAX('Dim_Date'[Date_Key])
+		RETURN
+			CALCULATE(
+				SUM('Fact_EVM_Periodic'[AC_Incremental]),
+				FILTER(
+					ALL('Dim_Date'[Date_Key]),
+					'Dim_Date'[Date_Key] <= _MaxDateKey
+				)
+			)
+		```
+		formatString: #,0 "NOK"
+		displayFolder: 01 – EVM Core
+
+	/// Planned Percent Complete: Cumulative Planned Value divided by Budget at Completion.
+	measure 'Planned_%' = DIVIDE([PV_Cumulative], [BAC], 0)
+		formatString: 0.0%
+		displayFolder: 01 – EVM Core
+
+	/// Earned Percent Complete: Cumulative Earned Value divided by Budget at Completion.
+	measure 'Earned_%' = DIVIDE([EV_Cumulative], [BAC], 0)
+		formatString: 0.0%
+		displayFolder: 01 – EVM Core
+
+	/// Actual Spend Percentage: Cumulative Actual Cost incurred divided by Budget at Completion.
+	measure 'Actual_%_Spent' = DIVIDE([AC_Cumulative], [BAC], 0)
+		formatString: 0.0%
+		displayFolder: 01 – EVM Core
+
+	/// Cost Variance (CV): Cumulative Earned Value minus Cumulative Actual Cost. Positive indicates under budget, negative indicates cost overrun.
+	measure 'CV' = [EV_Cumulative] - [AC_Cumulative]
+		formatString: #,0 "NOK"
+		displayFolder: 02 – Variances & Indices
+
+	/// Schedule Variance (SV): Cumulative Earned Value minus Cumulative Planned Value. Positive indicates ahead of schedule, negative indicates behind schedule.
+	measure 'SV' = [EV_Cumulative] - [PV_Cumulative]
+		formatString: #,0 "NOK"
+		displayFolder: 02 – Variances & Indices
+
+	/// Periodic Cost Variance: Periodic Earned Value minus Periodic Actual Cost.
+	measure 'CV_Periodic' = [EV] - [AC]
+		formatString: #,0 "NOK"
+		displayFolder: 02 – Variances & Indices
+
+	/// Periodic Schedule Variance: Periodic Earned Value minus Periodic Planned Value.
+	measure 'SV_Periodic' = [EV] - [PV]
+		formatString: #,0 "NOK"
+		displayFolder: 02 – Variances & Indices
+
+	/// Cost Variance Percentage (CV%): Cost Variance divided by Cumulative Earned Value.
+	measure 'CV_%' = DIVIDE([CV], [EV_Cumulative], 0)
+		formatString: 0.0%
+		displayFolder: 02 – Variances & Indices
+
+	/// Schedule Variance Percentage (SV%): Schedule Variance divided by Cumulative Planned Value.
+	measure 'SV_%' = DIVIDE([SV], [PV_Cumulative], 0)
+		formatString: 0.0%
+		displayFolder: 02 – Variances & Indices
+
+	/// Cost Performance Index (CPI): Cumulative EV divided by Cumulative AC. Values > 1.0 indicate cost efficiency.
+	measure 'CPI' = DIVIDE([EV_Cumulative], [AC_Cumulative], 1.0)
+		formatString: 0.00
+		displayFolder: 02 – Variances & Indices
+
+	/// Schedule Performance Index (SPI): Cumulative EV divided by Cumulative PV. Values > 1.0 indicate schedule efficiency.
+	measure 'SPI' = DIVIDE([EV_Cumulative], [PV_Cumulative], 1.0)
+		formatString: 0.00
+		displayFolder: 02 – Variances & Indices
+
+	/// Periodic Cost Performance Index: Periodic EV divided by Periodic AC.
+	measure 'CPI_Periodic' = DIVIDE([EV], [AC], 1.0)
+		formatString: 0.00
+		displayFolder: 02 – Variances & Indices
+
+	/// Periodic Schedule Performance Index: Periodic EV divided by Periodic PV.
+	measure 'SPI_Periodic' = DIVIDE([EV], [PV], 1.0)
+		formatString: 0.00
+		displayFolder: 02 – Variances & Indices
+
+	/// To-Complete Performance Index (TCPI) required on remaining work to finish within baseline BAC.
+	measure 'TCPI_BAC' = ```
+		VAR _RemainingWork = [BAC] - [EV_Cumulative]
+		VAR _RemainingBudget = [BAC] - [AC_Cumulative]
+		RETURN
+			IF(_RemainingBudget <= 0, BLANK(), DIVIDE(_RemainingWork, _RemainingBudget, 0))
+		```
+		formatString: 0.00
+		displayFolder: 02 – Variances & Indices
+
+	/// To-Complete Performance Index (TCPI) required on remaining work to achieve the current EAC forecast.
+	measure 'TCPI_EAC' = ```
+		VAR _RemainingWork = [BAC] - [EV_Cumulative]
+		VAR _RemainingFunds = [EAC] - [AC_Cumulative]
+		RETURN
+			IF(_RemainingFunds <= 0, BLANK(), DIVIDE(_RemainingWork, _RemainingFunds, 0))
+		```
+		formatString: 0.00
+		displayFolder: 02 – Variances & Indices
+
+	/// Estimate to Complete (ETC): Cost required to finish remaining work assuming current cost performance index (CPI).
+	measure 'ETC' = ```
+		VAR _RemainingWork = [BAC] - [EV_Cumulative]
+		VAR _CPI = [CPI]
+		RETURN
+			IF(_CPI <= 0, _RemainingWork, DIVIDE(_RemainingWork, _CPI, 0))
+		```
+		formatString: #,0 "NOK"
+		displayFolder: 03 – Forecasting
+
+	/// Estimate to Complete at Budgeted Rate (Work Remaining): Unearned baseline budget value.
+	measure 'ETC_Work' = [BAC] - [EV_Cumulative]
+		formatString: #,0 "NOK"
+		displayFolder: 03 – Forecasting
+
+	/// Estimate at Completion (EAC): Standard Project Controller forecast combining actual expenditure to date plus CPI-adjusted ETC.
+	measure 'EAC' = [AC_Cumulative] + [ETC]
+		formatString: #,0 "NOK"
+		displayFolder: 03 – Forecasting
+
+	/// Mathematical Estimate at Completion: BAC divided by cumulative CPI.
+	measure 'EAC_Mathematical' = DIVIDE([BAC], [CPI], [BAC])
+		formatString: #,0 "NOK"
+		displayFolder: 03 – Forecasting
+
+	/// Composite Estimate at Completion (EAC_Composite): Considers both cost and schedule efficiency headwinds simultaneously.
+	measure 'EAC_Composite' = ```
+		VAR _RemainingWork = [BAC] - [EV_Cumulative]
+		VAR _Factor = [CPI] * [SPI]
+		RETURN
+			IF(_Factor <= 0, [AC_Cumulative] + _RemainingWork, [AC_Cumulative] + DIVIDE(_RemainingWork, _Factor, 0))
+		```
+		formatString: #,0 "NOK"
+		displayFolder: 03 – Forecasting
+
+	/// Variance at Completion (VAC): Budget at Completion minus Estimate at Completion. Positive indicates favorable forecast.
+	measure 'VAC' = [BAC] - [EAC]
+		formatString: #,0 "NOK"
+		displayFolder: 03 – Forecasting
+
+	/// Variance at Completion Percentage (VAC%): VAC divided by BAC.
+	measure 'VAC_%' = DIVIDE([VAC], [BAC], 0)
+		formatString: 0.0%
+		displayFolder: 03 – Forecasting
+
+	/// Management Reserve / Scope Delta: Approved scope adjustments via formal Variation Orders added to baseline.
+	measure 'Management_Reserve' = [Adjusted_BAC_with_VOR] - [BAC]
+		formatString: #,0 "NOK"
+		displayFolder: 03 – Forecasting
+
+	/// Total Expected Monetary Value (EMV) across all recorded project risks.
+	measure 'Total_EMV' = SUM('Fact_Risk_Register'[EMV])
+		formatString: #,0 "NOK"
+		displayFolder: 04 – Risk
+
+	/// Count of actively open risks requiring ongoing mitigation monitoring.
+	measure 'Active_Risks_Count' = ```
+		CALCULATE(
+			COUNTROWS('Fact_Risk_Register'),
+			'Fact_Risk_Register'[Risk_Status] IN {"Active", "Open"}
+		)
+		```
+		formatString: #,0
+		displayFolder: 04 – Risk
+
+	/// Expected Monetary Value (EMV) restricted to currently active and open project risks.
+	measure 'Active_Risk_EMV' = ```
+		CALCULATE(
+			SUM('Fact_Risk_Register'[EMV]),
+			'Fact_Risk_Register'[Risk_Status] IN {"Active", "Open"}
+		)
+		```
+		formatString: #,0 "NOK"
+		displayFolder: 04 – Risk
+
+	/// Maximum single schedule delay exposure in calendar days among active risks.
+	measure 'Max_Risk_Schedule_Delay_Days' = ```
+		CALCULATE(
+			MAX('Fact_Risk_Register'[Schedule_Delay_Days]),
+			'Fact_Risk_Register'[Risk_Status] IN {"Active", "Open"}
+		)
+		```
+		formatString: #,0 " Days"
+		displayFolder: 04 – Risk
+
+	/// Probabilistic weighted cost exposure across the risk register.
+	measure 'Weighted_Risk_Cost_Exposure' = ```
+		SUMX(
+			'Fact_Risk_Register',
+			'Fact_Risk_Register'[Probability_Score] * 'Fact_Risk_Register'[Cost_Impact_Expected]
+		)
+		```
+		formatString: #,0 "NOK"
+		displayFolder: 04 – Risk
+
+	/// Total count of formal Variation Order Requests (VOR) and Scope Change Requests.
+	measure 'VOR_Total_Count' = COUNTROWS('Fact_Change_Request_VOR')
+		formatString: #,0
+		displayFolder: 05 – VOR Governance
+
+	/// Count of formally approved Variation Order Requests.
+	measure 'VOR_Approved_Count' = ```
+		CALCULATE(
+			COUNTROWS('Fact_Change_Request_VOR'),
+			'Fact_Change_Request_VOR'[Status] = "Approved"
+		)
+		```
+		formatString: #,0
+		displayFolder: 05 – VOR Governance
+
+	/// Count of submitted Variation Order Requests awaiting PMO / Steering Committee approval.
+	measure 'VOR_Pending_Count' = ```
+		CALCULATE(
+			COUNTROWS('Fact_Change_Request_VOR'),
+			'Fact_Change_Request_VOR'[Status] = "Submitted"
+		)
+		```
+		formatString: #,0
+		displayFolder: 05 – VOR Governance
+
+	/// Total cumulative cost claimed across all Variation Order Requests.
+	measure 'VOR_Total_Claimed_Cost' = SUM('Fact_Change_Request_VOR'[Cost_Impact_Claimed])
+		formatString: #,0 "NOK"
+		displayFolder: 05 – VOR Governance
+
+	/// Total authorized cost impact approved across all Variation Order Requests.
+	measure 'VOR_Total_Approved_Cost' = SUM('Fact_Change_Request_VOR'[Cost_Impact_Approved])
+		formatString: #,0 "NOK"
+		displayFolder: 05 – VOR Governance
+
+	/// Commercial VOR Settlement Ratio: Total approved variation cost divided by total claimed variation cost.
+	measure 'VOR_Approval_Rate_%' = DIVIDE([VOR_Total_Approved_Cost], [VOR_Total_Claimed_Cost], 0)
+		formatString: 0.0%
+		displayFolder: 05 – VOR Governance
+
+	/// Cumulative contractual schedule extension impact in calendar days granted via VORs.
+	measure 'VOR_Total_Schedule_Impact_Days' = SUM('Fact_Change_Request_VOR'[Schedule_Impact_Days])
+		formatString: #,0 " Days"
+		displayFolder: 05 – VOR Governance
+
+	/// Total claimed cost exposure of pending and submitted Variation Orders awaiting commercial approval.
+	measure 'Pending_VOR_Cost_Impact' = ```
+		CALCULATE(
+			SUM('Fact_Change_Request_VOR'[Cost_Impact_Claimed]),
+			'Fact_Change_Request_VOR'[Status] = "Submitted"
+		)
+		```
+		formatString: #,0 "NOK"
+		displayFolder: 05 – VOR Governance
+
+	/// Total Commercial Contract Exposure: Approved Adjusted Baseline plus Active Risk EMV exposure.
+	measure 'Total_Contract_Exposure' = [Adjusted_BAC_with_VOR] + [Active_Risk_EMV]
+		formatString: #,0 "NOK"
+		displayFolder: 05 – VOR Governance
+
+	/// Physical Progress Percentage complete (Earned Value divided by original baseline BAC).
+	measure 'Physical_Progress_%' = [Earned_%]
+		formatString: 0.0%
+		displayFolder: 01 – EVM Core
+
+	/// Budget Variance at Completion Delta: EAC minus BAC representing total expected overrun/underrun.
+	measure 'EAC_vs_BAC_Variance' = [EAC] - [BAC]
+		formatString: #,0 "NOK"
+		displayFolder: 03 – Forecasting
+
+	/// Adjusted Baseline Budget at Completion: Original BAC plus all approved commercial Variation Orders.
+	measure 'Adjusted_BAC_with_VOR' = [BAC] + [VOR_Total_Approved_Cost]
+		formatString: #,0 "NOK"
+		displayFolder: 05 – VOR Governance
+
+	/// Hex conditional formatting color for Cost Performance Index: Green (#2E7D32) >= 1.0, Amber (#F9A825) >= 0.90, Red (#C62828) < 0.90.
+	measure 'CPI_RAG_Color' = ```
+		SWITCH(
+			TRUE(),
+			ISBLANK([CPI]), "#757575",
+			[CPI] >= 1.0, "#2E7D32",
+			[CPI] >= 0.90, "#F9A825",
+			"#C62828"
+		)
+		```
+		displayFolder: 06 – RAG & Formatting
+
+	/// Hex conditional formatting color for Schedule Performance Index: Green (#2E7D32) >= 1.0, Amber (#F9A825) >= 0.90, Red (#C62828) < 0.90.
+	measure 'SPI_RAG_Color' = ```
+		SWITCH(
+			TRUE(),
+			ISBLANK([SPI]), "#757575",
+			[SPI] >= 1.0, "#2E7D32",
+			[SPI] >= 0.90, "#F9A825",
+			"#C62828"
+		)
+		```
+		displayFolder: 06 – RAG & Formatting
+
+	/// Hex conditional formatting color for Variance at Completion: Green (#2E7D32) >= 0, Amber (#F9A825) >= -10M NOK, Red (#C62828) < -10M NOK.
+	measure 'VAC_RAG_Color' = ```
+		SWITCH(
+			TRUE(),
+			ISBLANK([VAC]), "#757575",
+			[VAC] >= 0, "#2E7D32",
+			[VAC] >= -10000000, "#F9A825",
+			"#C62828"
+		)
+		```
+		displayFolder: 06 – RAG & Formatting
+
+	/// Composite project health indicator color based on joint CPI and SPI performance thresholds.
+	measure 'Project_Health_RAG_Color' = ```
+		SWITCH(
+			TRUE(),
+			ISBLANK([CPI]) || ISBLANK([SPI]), "#757575",
+			[CPI] >= 0.95 && [SPI] >= 0.95, "#2E7D32",
+			[CPI] >= 0.88 && [SPI] >= 0.88, "#F9A825",
+			"#C62828"
+		)
+		```
+		displayFolder: 06 – RAG & Formatting
+
+	/// Risk EMV exposure indicator color: Green <= 5M NOK, Amber <= 15M NOK, Red > 15M NOK.
+	measure 'Risk_Exposure_RAG_Color' = ```
+		SWITCH(
+			TRUE(),
+			ISBLANK([Active_Risk_EMV]), "#757575",
+			[Active_Risk_EMV] <= 5000000, "#2E7D32",
+			[Active_Risk_EMV] <= 15000000, "#F9A825",
+			"#C62828"
+		)
+		```
+		displayFolder: 06 – RAG & Formatting
+
+	/// Cost Performance Index RAG status badge with visual emoji and formatted value.
+	measure 'CPI_RAG_Badge' = ```
+		SWITCH(
+			TRUE(),
+			ISBLANK([CPI]), "⚪ N/A",
+			[CPI] >= 1.0, "🟢 " & FORMAT([CPI], "0.00"),
+			[CPI] >= 0.90, "🟡 " & FORMAT([CPI], "0.00"),
+			"🔴 " & FORMAT([CPI], "0.00")
+		)
+		```
+		displayFolder: 06 – RAG & Formatting
+
+	/// Schedule Performance Index RAG status badge with visual emoji and formatted value.
+	measure 'SPI_RAG_Badge' = ```
+		SWITCH(
+			TRUE(),
+			ISBLANK([SPI]), "⚪ N/A",
+			[SPI] >= 1.0, "🟢 " & FORMAT([SPI], "0.00"),
+			[SPI] >= 0.90, "🟡 " & FORMAT([SPI], "0.00"),
+			"🔴 " & FORMAT([SPI], "0.00")
+		)
+		```
+		displayFolder: 06 – RAG & Formatting
+
+	/// Variance at Completion RAG status badge with formatted NOK variance.
+	measure 'VAC_RAG_Badge' = ```
+		SWITCH(
+			TRUE(),
+			ISBLANK([VAC]), "⚪ N/A",
+			[VAC] >= 0, "🟢 +" & FORMAT([VAC], "#,0 NOK"),
+			[VAC] >= -10000000, "🟡 " & FORMAT([VAC], "#,0 NOK"),
+			"🔴 " & FORMAT([VAC], "#,0 NOK")
+		)
+		```
+		displayFolder: 06 – RAG & Formatting
+
+	/// Composite project health executive indicator badge.
+	measure 'Project_Health_Badge' = ```
+		SWITCH(
+			TRUE(),
+			ISBLANK([CPI]) || ISBLANK([SPI]), "⚪ N/A",
+			[CPI] >= 0.95 && [SPI] >= 0.95, "🟢 ON TRACK",
+			[CPI] >= 0.88 && [SPI] >= 0.88, "🟡 AT RISK",
+			"🔴 CRITICAL"
+		)
+		```
+		displayFolder: 06 – RAG & Formatting
+
+	/// Risk exposure portfolio health status badge.
+	measure 'Risk_Exposure_RAG_Badge' = ```
+		SWITCH(
+			TRUE(),
+			ISBLANK([Active_Risk_EMV]), "⚪ N/A",
+			[Active_Risk_EMV] <= 5000000, "🟢 LOW RISK",
+			[Active_Risk_EMV] <= 15000000, "🟡 MEDIUM RISK",
+			"🔴 HIGH RISK"
+		)
+		```
+		displayFolder: 06 – RAG & Formatting
+
+	/// Integer Date Key corresponding to the latest active reporting period cut-off.
+	measure 'Data_Date_Key' = MAX('Dim_Date'[Date_Key])
+		formatString: 0
+		displayFolder: 07 – Schedule Dates
+
+	/// Formatted text label (YYYY-MM) of the current reporting cut-off period.
+	measure 'Data_Date_Label' = MAX('Dim_Date'[Year_Month])
+		displayFolder: 07 – Schedule Dates
+
+	/// Integer Date Key corresponding to project baseline inception date.
+	measure 'Project_Start_Date' = MIN('Dim_Date'[Date_Key])
+		formatString: 0
+		displayFolder: 07 – Schedule Dates
+
+	/// Integer Date Key corresponding to original project baseline completion date.
+	measure 'Baseline_Finish_Date' = MAX('Dim_Date'[Date_Key])
+		formatString: 0
+		displayFolder: 07 – Schedule Dates
+
+	/// Total forecasted schedule slippage in calendar days combining active risk delay and approved VOR extensions.
+	measure 'Total_Schedule_Slippage_Days' = [Max_Risk_Schedule_Delay_Days] + [VOR_Total_Schedule_Impact_Days]
+		formatString: #,0 " Days"
+		displayFolder: 07 – Schedule Dates
+
+	/// Earliest reporting period with baseline planned value for the selected work package.
+	measure 'WP_Planned_Start_Period' = ```
+		CALCULATE(
+			MIN('Dim_Date'[Year_Month]),
+			FILTER('Fact_EVM_Periodic', 'Fact_EVM_Periodic'[PV_Incremental] > 0)
+		)
+		```
+		displayFolder: 07 – Schedule Dates
+
+	/// Latest reporting period with baseline planned value for the selected work package.
+	measure 'WP_Planned_Finish_Period' = ```
+		CALCULATE(
+			MAX('Dim_Date'[Year_Month]),
+			FILTER('Fact_EVM_Periodic', 'Fact_EVM_Periodic'[PV_Incremental] > 0)
+		)
+		```
+		displayFolder: 07 – Schedule Dates
+
+	/// Number of active planned months for the selected work package.
+	measure 'WP_Planned_Duration_Months' = ```
+		CALCULATE(
+			DISTINCTCOUNT('Fact_EVM_Periodic'[Date_Key]),
+			FILTER('Fact_EVM_Periodic', 'Fact_EVM_Periodic'[PV_Incremental] > 0)
+		)
+		```
+		formatString: #,0 " Months"
+		displayFolder: 07 – Schedule Dates
+
+	/// Formatted label of the active data status cut-off date with vertical demarcation marker.
+	measure 'Status_Date_Indicator' = "Status Cut-Off: " & MAX('Dim_Date'[Year_Month])
+		displayFolder: 07 – Schedule Dates
+
+	/// Normalized Risk Impact Score (1 to 5) based on expected monetary cost impact.
+	measure 'Risk_Matrix_Impact_Score' = ```
+		VAR _Cost = SUM('Fact_Risk_Register'[Cost_Impact_Expected])
+		RETURN
+			SWITCH(
+				TRUE(),
+				ISBLANK(_Cost), BLANK(),
+				_Cost <= 5000000, 1,
+				_Cost <= 12000000, 2,
+				_Cost <= 20000000, 3,
+				_Cost <= 30000000, 4,
+				5
+			)
+		```
+		formatString: 0
+		displayFolder: 04 – Risk
+
+	/// Normalized Risk Probability Score (1 to 5) for 5x5 Risk Heatmap positioning.
+	measure 'Risk_Matrix_Probability_Score' = ```
+		VAR _Prob = AVERAGE('Fact_Risk_Register'[Probability_Score])
+		RETURN
+			SWITCH(
+				TRUE(),
+				ISBLANK(_Prob), BLANK(),
+				_Prob <= 0.20, 1,
+				_Prob <= 0.40, 2,
+				_Prob <= 0.60, 3,
+				_Prob <= 0.80, 4,
+				5
+			)
+		```
+		formatString: 0
+		displayFolder: 04 – Risk
+
+	/// Single-line executive status string displaying key Earned Value indices and variances.
+	measure 'EVM_Status_Summary' = ```
+		"CPI: " & FORMAT([CPI], "0.00") & " | SPI: " & FORMAT([SPI], "0.00") & " | CV: " & FORMAT([CV], "#,0 NOK") & " | SV: " & FORMAT([SV], "#,0 NOK")
+		```
+		displayFolder: 08 – KPIs
+
+	/// Formatted KPI card label for Cost Variance with direction indicator.
+	measure 'Cost_Variance_KPI_Label' = ```
+		IF(
+			[CV] >= 0,
+			"Under Budget: +" & FORMAT([CV], "#,0 NOK"),
+			"Cost Overrun: " & FORMAT([CV], "#,0 NOK")
+		)
+		```
+		displayFolder: 08 – KPIs
+
+	/// Formatted KPI card label for Schedule Variance with direction indicator.
+	measure 'Schedule_Variance_KPI_Label' = ```
+		IF(
+			[SV] >= 0,
+			"Ahead of Schedule: +" & FORMAT([SV], "#,0 NOK"),
+			"Behind Schedule: " & FORMAT([SV], "#,0 NOK")
+		)
+		```
+		displayFolder: 08 – KPIs
+
+	/// Executive summary card text comparing Estimate at Completion (EAC) against baseline BAC.
+	measure 'EAC_Forecast_Variance_Label' = ```
+		IF(
+			[VAC] >= 0,
+			"Forecast Surplus: +" & FORMAT([VAC], "#,0 NOK") & " (EAC: " & FORMAT([EAC], "#,0 NOK") & ")",
+			"Forecast Deficit: " & FORMAT([VAC], "#,0 NOK") & " (EAC: " & FORMAT([EAC], "#,0 NOK") & ")"
+		)
+		```
+		displayFolder: 08 – KPIs
+
+	/// Direct data label for Cost Variance formatted in millions or thousands NOK.
+	measure 'CV_Data_Label' = ```
+		IF(
+			ISBLANK([CV]),
+			BLANK(),
+			"CV: " & FORMAT([CV] / 1000000, "#,0.0M NOK")
+		)
+		```
+		displayFolder: 02 – Variances & Indices
+
+	/// Direct data label for Schedule Variance formatted in millions or thousands NOK.
+	measure 'SV_Data_Label' = ```
+		IF(
+			ISBLANK([SV]),
+			BLANK(),
+			"SV: " & FORMAT([SV] / 1000000, "#,0.0M NOK")
+		)
+		```
+		displayFolder: 02 – Variances & Indices
+
+	/// Composite direct data label combining both Cost and Schedule Variances for chart callouts.
+	measure 'Variance_Dual_Data_Label' = ```
+		"CV: " & FORMAT([CV] / 1000000, "+#,0.0M;-#,0.0M;0.0M NOK") & " | SV: " & FORMAT([SV] / 1000000, "+#,0.0M;-#,0.0M;0.0M NOK")
+		```
+		displayFolder: 02 – Variances & Indices
+
+	/// Direct data label for periodic monthly Cost Variance.
+	measure 'CV_Periodic_Data_Label' = ```
+		IF(
+			ISBLANK([CV_Periodic]),
+			BLANK(),
+			"CV(m): " & FORMAT([CV_Periodic] / 1000000, "#,0.0M NOK")
+		)
+		```
+		displayFolder: 02 – Variances & Indices
+
+	/// Direct data label for periodic monthly Schedule Variance.
+	measure 'SV_Periodic_Data_Label' = ```
+		IF(
+			ISBLANK([SV_Periodic]),
+			BLANK(),
+			"SV(m): " & FORMAT([SV_Periodic] / 1000000, "#,0.0M NOK")
+		)
+		```
+		displayFolder: 02 – Variances & Indices
+
+	/// Full formal name of the defense engineering project.
+	measure 'Project_Charter_Name' = "Skjold-Class MTB Lifetime Extension & Upgrade Program"
+		displayFolder: 08 – KPIs
+
+	/// Lead Project Controller and Project Manager accountable for delivery and controls.
+	measure 'Project_Charter_Manager' = "Frank Ellingsen (Lead Project Controller)"
+		displayFolder: 08 – KPIs
+
+	/// Sponsoring agency and defense organization governing the project charter.
+	measure 'Project_Charter_Sponsor' = "Royal Norwegian Navy / Forsvarsmateriell (FMA)"
+		displayFolder: 08 – KPIs
+
+	/// Contractual baseline start and end dates along with current status date.
+	measure 'Project_Charter_Timeline' = "Start: 2025-01-31 | Finish: 2026-12-31 | Status Date: 2026-06-30"
+		displayFolder: 08 – KPIs
+
+	/// Budget summary showing BAC, VOR-adjusted BAC, and current EAC estimate.
+	measure 'Project_Charter_Budget_Summary' = "BAC: 766.0M NOK | Adj BAC: 783.7M NOK | EAC: 805.5M NOK"
+		displayFolder: 08 – KPIs
+
+	/// Strategic business justification and life extension rationale for the naval program.
+	measure 'Project_Charter_Business_Case' = "Operational life extension, stealth signature suppression, and combat sensor modernization for Skjold-class corvettes to maintain littoral superiority through 2035+."
+		displayFolder: 08 – KPIs
+
+	/// High-level scope summary across the 8 Work Breakdown Structure (WBS) Level 1 packages.
+	measure 'Project_Charter_Scope_Summary' = "8 WBS L1 packages: FRP Carbon Hull, Gas Turbines/Waterjets, SES Lift Skirts, 3D Radar/CMS/NSM, IAS Automation, HVAC/CBRN, and HAT/SAT Sea Trials."
+		displayFolder: 08 – KPIs
+
+	/// Strategic project goals, sprint speed requirements, and NATO compliance targets.
+	measure 'Project_Charter_Goals' = "Deliver modernized stealth fast patrol craft on spec within 805.5M NOK EAC envelope, achieving >45 kt sprint speed and NATO STANAG 4774 cyber compliance by Q4 2026."
+		displayFolder: 08 – KPIs
+
+	/// High-level risk and issues summary covering active EMV and cost/schedule variances.
+	measure 'Project_Charter_Risks_Summary' = "Active EMV: 12.4M NOK (RSK-003 CMS latency, RSK-005 Cavitation, RSK-006 Cyber audit, RSK-007 Sea states); CV: -33.0M NOK; SV: -126.7M NOK."
+		displayFolder: 08 – KPIs
+
+	/// Critical path and external inter-package dependencies governing project execution.
+	measure 'Project_Charter_Dependencies' = "Critical Path: Carbon Hull Infusion -> Gas Turbine Lowering -> Combat/CMS & Radar Mast Integration -> IAS Network Accreditation -> HAT/SAT Sea Trials."
+		displayFolder: 08 – KPIs
+
+	/// Comprehensive Project Charter header banner string designed for report visual titles.
+	measure 'Project_Charter_Header_Banner' = "Project: Skjold-Class MTB Refit | PM: Frank Ellingsen | Sponsor: FMA / RNoN | Baseline: 2025-01–2026-12 | BAC: 766.0M NOK (Adj: 783.7M NOK) | EAC: 805.5M NOK"
+		displayFolder: 08 – KPIs
+
+	/// Key contractual program milestone schedule from project kickoff to naval fleet handover.
+	measure 'Project_Charter_Milestones_Summary' = "M1 Kickoff (2025-01) | M3 Hull Infusion (2025-07) | M5 Gas Turbines (2026-01) | M7 Status Date (2026-06) | M9 HAT Trials (2026-10) | M10 SAT Trials (2026-11) | M11 Handover (2026-12)"
+		displayFolder: 08 – KPIs
+
+	/// Project leadership team, Control Account Managers (CAMs), and governance stakeholders.
+	measure 'Project_Charter_Team_Summary' = "PM: Frank Ellingsen | Naval Arch: Torill Aas | Hull: Henrik Dale | Lift: Eirik Berg | Propulsion: Astrid Solberg | Electrical/IAS: Martin Lie | Combat/CMS: Silje Moen | Trials: Tore Hansen"
+		displayFolder: 08 – KPIs
+
+	/// Executive summary string for the high-level Project Brief briefing document.
+	measure 'Project_Brief_Executive_Summary' = "Skjold-Class Stealth MTB Lifetime Extension Program: Status Date 2026-06 (Month 18/24). BAC: 766.0M NOK | Adj BAC: 783.7M NOK | EV: 639.3M (83.5%) | AC: 672.3M | CPI: 0.951 | SPI: 0.835 | EAC: 805.5M NOK (-5.2% VAC). Active EMV: 12.4M NOK across 4 risks. Critical path focused on Kongsberg CMS datalinks, NSM cyber accreditation, and HAT/SAT Skagerrak speed trials (>45 kt)."
+		displayFolder: 08 – KPIs
+
+	/// Steering committee actionable recommendations and strategic decisions for project leadership.
+	measure 'Project_Brief_Recommendations' = "1. Authorize 21.88M NOK contingency release for 805.5M EAC envelope. 2. Fast-track NSM cyber security accreditation (RSK-006) for IAS automation. 3. Finalize SINTEF cavitation tunnel results for waterjet impeller approval (RSK-005)."
+		displayFolder: 08 – KPIs
+
+	partition _Measures = m
+		mode: import
+		source =
+			let
+				Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t])
+			in
+				Source

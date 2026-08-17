@@ -1,0 +1,336 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "tb_pc_biz_milestones",
+  "position": {
+    "x": 20,
+    "y": 142,
+    "z": 10,
+    "width": 610,
+    "height": 268
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "BUSINESS CASE, GOALS & MILESTONE SCHEDULE",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "fontWeight": "bold",
+                      "color": "#1E3A5F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 Business Case: ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "fontWeight": "bold",
+                      "color": "#2C3E50"
+                    }
+                  },
+                  {
+                    "value": "Extend Skjold-class stealth MTB service life to 2035+ with modernized 3D Radar, Kongsberg CMS Link 16/22, NSM launchers, and NATO STANAG 4774 IAS cyber hardening (766M BAC vs 3.5B new-build cost).",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 Key Goals: ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "fontWeight": "bold",
+                      "color": "#2C3E50"
+                    }
+                  },
+                  {
+                    "value": "Deliver on spec within 805.5M EAC envelope, verify >45 kt sprint speed, and complete Navy fleet handover by 2026-12-31.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "CONTRACTUAL MILESTONE SCHEDULE TIMELINE",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "fontWeight": "bold",
+                      "color": "#1E3A5F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 M01 (2025-01): ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "bold",
+                      "color": "#2E7D32"
+                    }
+                  },
+                  {
+                    "value": "Project Kickoff & Baseline Sign-Off [COMPLETED]",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 M02 (2025-04): ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "bold",
+                      "color": "#2E7D32"
+                    }
+                  },
+                  {
+                    "value": "Naval Structural Architecture Freeze [COMPLETED]",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 M03 (2025-07): ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "bold",
+                      "color": "#2E7D32"
+                    }
+                  },
+                  {
+                    "value": "FRP Carbon Sandwich Hull Vacuum Infusion [COMPLETED]",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 M04 (2025-10): ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "bold",
+                      "color": "#2E7D32"
+                    }
+                  },
+                  {
+                    "value": "SES Lift Fans & Rubber Skirt Assembly [COMPLETED]",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 M05 (2026-01): ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "bold",
+                      "color": "#2E7D32"
+                    }
+                  },
+                  {
+                    "value": "Main Gas Turbines & Titanium Silencer Lowering [COMPLETED]",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 M06 (2026-03): ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "bold",
+                      "color": "#2E7D32"
+                    }
+                  },
+                  {
+                    "value": "3D AESA Radar Mast Erection & Hardware Mount [COMPLETED]",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 M07 (2026-06): ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "bold",
+                      "color": "#C62828"
+                    }
+                  },
+                  {
+                    "value": "Active Status Date Demarcation [ACTIVE / CURRENT]",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 M08 (2026-08): ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "bold",
+                      "color": "#F57C00"
+                    }
+                  },
+                  {
+                    "value": "Kongsberg CMS & IAS Cyber Accreditation [UPCOMING]",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 M09 (2026-10): ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "bold",
+                      "color": "#F57C00"
+                    }
+                  },
+                  {
+                    "value": "Harbor Acceptance Trials (HAT) & Dock Tests [UPCOMING]",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 M10 (2026-11): ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "bold",
+                      "color": "#F57C00"
+                    }
+                  },
+                  {
+                    "value": "Sea Acceptance Trials (SAT >45kt) in Skagerrak [UPCOMING]",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 M11 (2026-12): ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "bold",
+                      "color": "#F57C00"
+                    }
+                  },
+                  {
+                    "value": "Final Commissioning & RNoN Fleet Handover [UPCOMING]",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8.5pt",
+                      "fontWeight": "normal",
+                      "color": "#455A64"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "PMO_Model"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "60b1d51f-7556-4da3-b05d-1c5b4ea3b473"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "⚓ Launch AI Agentic PMO Control Center",
+      "type": "shell",
+      "command": "python",
+      "args": ["pmo_wizard.py"],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true
+      }
+    },
+    {
+      "label": "🚀 Run Master Pipeline Audit (All 7 Steps)",
+      "type": "shell",
+      "command": "python",
+      "args": ["agentic/00_master_audit_and_run_all.py"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "🛡️ Validate BPA Gateway & Sync TMDL",
+      "type": "shell",
+      "command": "python",
+      "args": ["agentic/11_sync_pbip.py"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "📈 Generate Executive Project Brief Report",
+      "type": "shell",
+      "command": "python",
+      "args": ["agentic/16_generate_project_brief_report.py"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "🏗️ Scaffold New Project",
+      "type": "shell",
+      "command": "python",
+      "args": ["agentic/scaffold_new_project.py"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}

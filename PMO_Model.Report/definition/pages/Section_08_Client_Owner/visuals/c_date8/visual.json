@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "c_date8",
+  "position": {
+    "x": 1080,
+    "y": 64,
+    "z": 6,
+    "width": 180,
+    "height": 72
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Data_Date_Label"
+                }
+              },
+              "queryRef": "_Measures.Data_Date_Label"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "project_id": "PRJ-NEW-2026",
+  "project_name": "New Project Name Here",
+  "program_name": "Engineering & Construction Capital Delivery Program",
+  "currency": "NOK",
+  "lead_controller": "Frank Ellingsen",
+  "project_manager": "Project Manager Name",
+  "project_sponsor": "Executive Sponsor / Client Organization",
+  "contractor": "Contractor Yard / Entity",
+  "contract_type": "Target Cost with Variation Order (VOR) Mechanism",
+  "start_date": "2026-01-31",
+  "finish_date": "2026-12-31",
+  "status_date": "2026-06-30",
+  "baseline_bac": 95000000.0,
+  "wbs_packages_count": 5,
+  "governance_standards": [
+    "EVM Standard ANSI/EIA-748-D",
+    "IFRS 15 Revenue from Contracts with Customers",
+    "IAS 37 Provisions and Contingent Liabilities",
+    "IAS 16 Property Plant and Equipment",
+    "Edward Tufte Data-Ink Maximization"
+  ]
+}

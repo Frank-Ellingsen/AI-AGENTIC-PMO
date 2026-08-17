@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "c_risks6",
+  "position": {
+    "x": 1060,
+    "y": 64,
+    "z": 6,
+    "width": 200,
+    "height": 72
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Active_Risks_Count"
+                }
+              },
+              "queryRef": "_Measures.Active_Risks_Count"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

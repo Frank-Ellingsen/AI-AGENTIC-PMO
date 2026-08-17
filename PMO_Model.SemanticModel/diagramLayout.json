@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1375.845733630536,
+            "y": 0
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "00000000-0000-0000-0000-000000000001",
+          "size": {
+            "height": 703,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 602.11905745770855,
+            "y": 220.33458415878704
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 354,
+            "y": 224
+          },
+          "nodeIndex": "Dim_WBS",
+          "nodeLineageTag": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Fact_Change_Request_VOR",
+          "nodeLineageTag": "e1f2a3b4-c5d6-7e8f-9a0b-1c2d3e4f5a6b",
+          "size": {
+            "height": 327,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 881.9439864757444,
+            "y": 355
+          },
+          "nodeIndex": "Fact_EVM_Periodic",
+          "nodeLineageTag": "c1d2e3f4-a5b6-7c8d-9e0f-1a2b3c4d5e6f",
+          "size": {
+            "height": 339,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 945,
+            "y": 0
+          },
+          "nodeIndex": "Fact_Risk_Register",
+          "nodeLineageTag": "d1e2f3a4-b5c6-7d8e-9f0a-1b2c3d4e5f6a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

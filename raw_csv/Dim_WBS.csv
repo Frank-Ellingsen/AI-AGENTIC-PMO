@@ -1,0 +1,20 @@
+Task_ID,WBS_Code,WBS_L1,WBS_L2,Task_Name,CAM,TBC
+WP-101,1.1,Project Management & Engineering,Project Management,PMO - Project Controlling & Quality Assurance,Frank Ellingsen,28000000.0
+WP-102,1.2,Project Management & Engineering,Naval Architecture,Basic & Detailed Hull Structural Engineering,Torill Aas,22000000.0
+WP-201,2.1,Composite Hull & Structure,Hull Molding,FRP Carbon Sandwich Hull Vacuum Infusion,Henrik Dale,85000000.0
+WP-202,2.2,Composite Hull & Structure,Internal Structures,Bulkheads - Wet Decks & Machinery Foundations,Henrik Dale,48000000.0
+WP-203,2.3,Composite Hull & Structure,Superstructure,Stealth Superstructure & Mast Fabrication,Henrik Dale,54000000.0
+WP-301,3.1,Air Cushion & SES Lift System,Lift Fans,Centrifugal Lift Fans & Drive System Installation,Eirik Berg,36000000.0
+WP-302,3.2,Air Cushion & SES Lift System,Rubber Skirts,Bow Finger Skirt & Stern Bag Skirt Assembly,Eirik Berg,25000000.0
+WP-401,4.1,Propulsion & Machinery,Gas Turbines,Main Gas Turbines & Titanium Exhaust Silencers,Astrid Solberg,92000000.0
+WP-402,4.2,Propulsion & Machinery,Cruising Engines,Auxiliary Diesel Engines & Reduction Gearboxes,Astrid Solberg,44000000.0
+WP-403,4.3,Propulsion & Machinery,Waterjets,Waterjet Propulsion Units & Steering Hydraulics,Astrid Solberg,58000000.0
+WP-501,5.1,Electrical & Automation,Power Distribution,Main Switchboards - Transformers & Cable Routing,Martin Lie,32000000.0
+WP-502,5.2,Electrical & Automation,Automation (IAS),Integrated Automation System (IAS) & Alarms,Martin Lie,26000000.0
+WP-601,6.1,Combat & Sensor Systems,Surveillance Radar,3D Air/Surface Radar & Optronics Sensor Mast,Silje Moen,42000000.0
+WP-602,6.2,Combat & Sensor Systems,Combat Management,Tactical Combat Management System (CMS) Integration,Silje Moen,62000000.0
+WP-603,6.3,Combat & Sensor Systems,Missile Launchers,Naval Strike Missile (NSM) Deck Launchers,Silje Moen,38000000.0
+WP-701,7.1,Outfitting & Auxiliary Systems,HVAC & CBRN,HVAC - Chilled Water & CBRN Overpressure System,Tore Hansen,18000000.0
+WP-702,7.2,Outfitting & Auxiliary Systems,Piping & Deck Systems,Firefighting - Bilge - Fuel & Deck Machinery,Tore Hansen,24000000.0
+WP-801,8.1,Trials & Commissioning,Harbor Trials,Harbor Acceptance Trials (HAT) & Dock Tests,Tore Hansen,14000000.0
+WP-802,8.2,Trials & Commissioning,Sea Trials,Sea Acceptance Trials (SAT) & Speed Verification,Tore Hansen,18000000.0

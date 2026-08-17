@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "tbl_cost_ctrl_5",
+  "position": {
+    "x": 20,
+    "y": 445,
+    "z": 20,
+    "width": 1240,
+    "height": 260
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Change_Request_VOR"
+                    }
+                  },
+                  "Property": "VOR_ID"
+                }
+              },
+              "queryRef": "Fact_Change_Request_VOR.VOR_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Change_Request_VOR"
+                    }
+                  },
+                  "Property": "Task_ID"
+                }
+              },
+              "queryRef": "Fact_Change_Request_VOR.Task_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Change_Request_VOR"
+                    }
+                  },
+                  "Property": "VOR_Title"
+                }
+              },
+              "queryRef": "Fact_Change_Request_VOR.VOR_Title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Change_Request_VOR"
+                    }
+                  },
+                  "Property": "VOR_Type"
+                }
+              },
+              "queryRef": "Fact_Change_Request_VOR.VOR_Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Change_Request_VOR"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Fact_Change_Request_VOR.Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Change_Request_VOR"
+                    }
+                  },
+                  "Property": "Cost_Impact_Claimed"
+                }
+              },
+              "queryRef": "Fact_Change_Request_VOR.Cost_Impact_Claimed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Change_Request_VOR"
+                    }
+                  },
+                  "Property": "Cost_Impact_Approved"
+                }
+              },
+              "queryRef": "Fact_Change_Request_VOR.Cost_Impact_Approved"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Change_Request_VOR"
+                    }
+                  },
+                  "Property": "Schedule_Impact_Days"
+                }
+              },
+              "queryRef": "Fact_Change_Request_VOR.Schedule_Impact_Days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Change_Request_VOR"
+                    }
+                  },
+                  "Property": "Approved_Date"
+                }
+              },
+              "queryRef": "Fact_Change_Request_VOR.Approved_Date"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

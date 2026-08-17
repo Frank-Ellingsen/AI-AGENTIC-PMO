@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "c_sv3",
+  "position": {
+    "x": 760,
+    "y": 64,
+    "z": 4,
+    "width": 240,
+    "height": 72
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "SV_Data_Label"
+                }
+              },
+              "queryRef": "_Measures.SV_Data_Label"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

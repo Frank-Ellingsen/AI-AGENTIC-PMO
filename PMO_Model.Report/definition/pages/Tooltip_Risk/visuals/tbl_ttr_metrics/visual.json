@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "tbl_ttr_metrics",
+  "position": {
+    "x": 10,
+    "y": 100,
+    "z": 2,
+    "width": 300,
+    "height": 130
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Active_Risks_Count"
+                }
+              },
+              "queryRef": "_Measures.Active_Risks_Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Active_Risk_EMV"
+                }
+              },
+              "queryRef": "_Measures.Active_Risk_EMV"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Max_Risk_Schedule_Delay_Days"
+                }
+              },
+              "queryRef": "_Measures.Max_Risk_Schedule_Delay_Days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Risk_Exposure_RAG_Badge"
+                }
+              },
+              "queryRef": "_Measures.Risk_Exposure_RAG_Badge"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

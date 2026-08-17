@@ -1,0 +1,73 @@
+# ==============================================================================
+# Git Ignore Configuration: AI Agentic PMO & Project Controlling Platform
+# ==============================================================================
+
+# Python Bytecode & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.env
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Testing, Profiling & Notebook Caches
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Power BI Local User Settings & In-Memory Caches
+*.tmp
+**/localSettings.json
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/*.abf
+**/*.pbi/localSettings.json
+
+# OS Artifacts & System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# IDE & Editor Temporary Files (keep .vscode/tasks.json & settings.json)
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & Runtime Dumps
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

@@ -1,0 +1,29 @@
+relationship rel_Fact_EVM_Dim_WBS
+	fromColumn: Fact_EVM_Periodic.Task_ID
+	toColumn: Dim_WBS.Task_ID
+	crossFilteringBehavior: oneDirection
+
+relationship rel_Fact_EVM_Dim_Date
+	fromColumn: Fact_EVM_Periodic.Date_Key
+	toColumn: Dim_Date.Date_Key
+	crossFilteringBehavior: oneDirection
+
+relationship rel_Fact_Risk_Dim_WBS
+	fromColumn: Fact_Risk_Register.Task_ID
+	toColumn: Dim_WBS.Task_ID
+	crossFilteringBehavior: oneDirection
+
+relationship rel_Fact_Risk_Dim_Date
+	fromColumn: Fact_Risk_Register.Date_Key
+	toColumn: Dim_Date.Date_Key
+	crossFilteringBehavior: oneDirection
+
+relationship rel_Fact_VOR_Dim_WBS
+	fromColumn: Fact_Change_Request_VOR.Task_ID
+	toColumn: Dim_WBS.Task_ID
+	crossFilteringBehavior: oneDirection
+
+relationship rel_Fact_VOR_Dim_Date
+	fromColumn: Fact_Change_Request_VOR.Date_Key
+	toColumn: Dim_Date.Date_Key
+	crossFilteringBehavior: oneDirection

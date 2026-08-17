@@ -1,0 +1,20 @@
+{
+  "project_id": "PRJ-SKJOLD-LEP-2025",
+  "project_name": "Skjold-Class Corvette / Stealth Fast Patrol MTB Lifetime Extension & Upgrade Program",
+  "program_name": "Royal Norwegian Navy Surface Effect Ship (SES) Modernization",
+  "currency": "NOK",
+  "lead_controller": "Frank Ellingsen",
+  "project_manager": "Frank Ellingsen",
+  "project_sponsor": "Royal Norwegian Navy (Sjøforsvaret) / Forsvarsmateriell (FMA)",
+  "contractor": "Umoe Mandal AS, Mandal, Norway",
+  "start_date": "2025-01-31",
+  "finish_date": "2026-12-31",
+  "status_date": "2026-06-30",
+  "baseline_bac": 766000000.0,
+  "approved_vor": 17650000.0,
+  "adjusted_bac": 783650000.0,
+  "status": "Active Execution (Month 18 of 24)",
+  "source_data_location": "raw_csv/",
+  "semantic_model_location": "PMO_Model.SemanticModel/",
+  "report_location": "PMO_Model.Report/"
+}

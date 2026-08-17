@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "tbl_ttc_metrics",
+  "position": {
+    "x": 10,
+    "y": 100,
+    "z": 2,
+    "width": 300,
+    "height": 130
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "BAC"
+                }
+              },
+              "queryRef": "_Measures.BAC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "VOR_Total_Approved_Cost"
+                }
+              },
+              "queryRef": "_Measures.VOR_Total_Approved_Cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Adjusted_BAC_with_VOR"
+                }
+              },
+              "queryRef": "_Measures.Adjusted_BAC_with_VOR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "AC_Cumulative"
+                }
+              },
+              "queryRef": "_Measures.AC_Cumulative"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "EAC_vs_BAC_Variance"
+                }
+              },
+              "queryRef": "_Measures.EAC_vs_BAC_Variance"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

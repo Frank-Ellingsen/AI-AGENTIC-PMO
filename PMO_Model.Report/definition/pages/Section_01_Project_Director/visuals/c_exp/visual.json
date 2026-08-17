@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "c_exp",
+  "position": {
+    "x": 1090,
+    "y": 64,
+    "z": 8,
+    "width": 170,
+    "height": 72
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total_Contract_Exposure"
+                }
+              },
+              "queryRef": "_Measures.Total_Contract_Exposure"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

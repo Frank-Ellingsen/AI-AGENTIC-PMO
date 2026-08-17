@@ -1,0 +1,9 @@
+VOR_ID,Task_ID,Date_Key,VOR_Title,VOR_Type,Status,Cost_Impact_Claimed,Cost_Impact_Approved,Schedule_Impact_Days,Approved_Date
+VOR-2025-001,WP-201,20250331,Reinforced Carbon Layup in Forward Hull Keel for High-Speed Wave Slamming,Technical Improvement,Approved,4200000.0,3850000.0,10,2025-04-15
+VOR-2025-002,WP-601,20250630,Radar Mast Structural Base Redesign for Integrated 3D Multi-Beam Array,Client Request,Approved,2800000.0,2800000.0,15,2025-07-20
+VOR-2025-003,WP-302,20250831,High-Abrasion Polyurethane Coating on Bow Finger Skirt Segments,Engineering Change,Approved,1650000.0,1500000.0,0,2025-09-10
+VOR-2025-004,WP-401,20251031,Titanium Exhaust Duct Silencer Upgrade for Infrared Signature Suppression,Defense Specification,Approved,6500000.0,6100000.0,20,2025-11-25
+VOR-2026-001,WP-502,20260228,Cybersecurity Hardening of IAS Network Switch Architecture (NATO STANAG 4774),Compliance Requirement,Approved,3400000.0,3400000.0,0,2026-03-15
+VOR-2026-002,WP-602,20260430,Tactical Datalink Interface Expansion (Link 16 & Link 22 Dual-Stack),Scope Addition,Submitted,5100000.0,0.0,25,
+VOR-2026-003,WP-403,20260531,Custom Titanium Waterjet Impeller Blades for Cavitation Suppression,Client Request,Rejected,4800000.0,0.0,0,2026-06-10
+VOR-2026-004,WP-701,20260630,Automated CBRN Overpressure Fast-Acting Shutoff Valves,Design Change,Submitted,1250000.0,0.0,5,

@@ -1,0 +1,6 @@
+Task_ID,WBS_Code,WBS_L1,Task_Name,CAM,TBC,Status
+WP-101,1.1,Project Management & Engineering,PMO Project Controls & Administration,Project Manager,10000000.00,In Progress
+WP-102,1.2,Project Management & Engineering,Systems Engineering & Naval Architecture,Lead Engineer,15000000.00,In Progress
+WP-201,2.1,Structural Hull & Superstructure,Primary Structure Fabrication,Yard Production Lead,35000000.00,In Progress
+WP-301,3.1,Propulsion & Mechanical Systems,Main Engines & Drivetrain,Machinery Lead,25000000.00,Planned
+WP-401,4.1,Electrical & Automation,Power Distribution & Control Systems,Electrical Lead,15000000.00,Planned

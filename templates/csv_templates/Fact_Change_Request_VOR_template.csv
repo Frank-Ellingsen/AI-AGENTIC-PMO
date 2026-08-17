@@ -1,0 +1,3 @@
+VOR_ID,Task_ID,Date_Key,VOR_Number,Description,Cost_Impact_Claimed,Cost_Impact_Approved,Schedule_Delay_Days,Status,Approval_Date
+1,WP-201,20260331,VOR-2026-001,Structural stiffener reinforcement specification upgrade,1500000.00,1200000.00,0,Approved,2026-04-15
+2,WP-301,20260531,VOR-2026-002,Main engine fuel pump redundancy valve modification,2200000.00,0.00,10,Under Review,

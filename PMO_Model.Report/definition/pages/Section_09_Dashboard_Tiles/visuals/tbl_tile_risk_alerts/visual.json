@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "tbl_tile_risk_alerts",
+  "position": {
+    "x": 640,
+    "y": 422,
+    "z": 21,
+    "width": 620,
+    "height": 285
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Risk_Register"
+                    }
+                  },
+                  "Property": "Risk_ID"
+                }
+              },
+              "queryRef": "Fact_Risk_Register.Risk_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Risk_Register"
+                    }
+                  },
+                  "Property": "Risk_Category"
+                }
+              },
+              "queryRef": "Fact_Risk_Register.Risk_Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Risk_Register"
+                    }
+                  },
+                  "Property": "EMV"
+                }
+              },
+              "queryRef": "Fact_Risk_Register.EMV"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Risk_Register"
+                    }
+                  },
+                  "Property": "Schedule_Delay_Days"
+                }
+              },
+              "queryRef": "Fact_Risk_Register.Schedule_Delay_Days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Risk_Register"
+                    }
+                  },
+                  "Property": "Risk_Status"
+                }
+              },
+              "queryRef": "Fact_Risk_Register.Risk_Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Risk_Register"
+                    }
+                  },
+                  "Property": "Owner_CAM"
+                }
+              },
+              "queryRef": "Fact_Risk_Register.Owner_CAM"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

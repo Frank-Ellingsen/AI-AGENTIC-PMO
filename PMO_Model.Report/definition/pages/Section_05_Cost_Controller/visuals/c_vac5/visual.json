@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "c_vac5",
+  "position": {
+    "x": 830,
+    "y": 64,
+    "z": 5,
+    "width": 210,
+    "height": 72
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "VAC_RAG_Badge"
+                }
+              },
+              "queryRef": "_Measures.VAC_RAG_Badge"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

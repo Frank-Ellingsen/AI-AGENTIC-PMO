@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "Section_00_Project_Charter",
+    "Section_01_Project_Director",
+    "Section_02_PMO_Controls",
+    "Section_03_Project_Manager",
+    "Section_04_Site_Manager",
+    "Section_05_Cost_Controller",
+    "Section_06_Subcontractor_CAM",
+    "Section_07_Risk_Manager",
+    "Section_08_Client_Owner",
+    "Section_09_Dashboard_Tiles",
+    "Drillthrough_CAM",
+    "Drillthrough_WBS",
+    "Tooltip_EVM",
+    "Tooltip_Cost",
+    "Tooltip_Risk",
+    "Tooltip_WBS"
+  ],
+  "activePageName": "Section_00_Project_Charter"
+}

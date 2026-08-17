@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "Section_09_Dashboard_Tiles",
+  "displayName": "9. Pin to Dashboard Hub & Alerts",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}
