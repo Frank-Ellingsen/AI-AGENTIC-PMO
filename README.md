@@ -1,6 +1,8 @@
 # AI Agentic PMO — Earned Value Management (EVM) & Controls Platform
 ### Skjold-Class Maritime Defense Project Controls & Fabric Direct Lake Architecture
 
+> **Independent portfolio build.** Not commissioned by, affiliated with or endorsed by the Royal Norwegian Navy, the Skjold-class programme or its suppliers. Figures are for demonstration only. Part of the [data_frank portfolio](https://frank-ellingsen.github.io/datafrank.github.io/).
+
 ---
 
 ## 🧭 Executive Overview
