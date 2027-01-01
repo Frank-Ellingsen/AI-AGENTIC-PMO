@@ -39,7 +39,7 @@ def run_step(step_num: int, title: str, script_name: str, base_dir: Path) -> boo
         print(f"\n[FAILED] Step {step_num} failed with return code {res.returncode}")
         return False
 
-def main():
+def main() -> bool:
     base_dir = Path(__file__).resolve().parent.parent
     
     print("=" * 90)
@@ -81,14 +81,16 @@ def main():
         print(f"Step {num:02d}: {title:<52} [{script:<32}] {status_badge}")
         
     print("-" * 90)
-    if all_passed and len(results) == len(pipeline_steps):
+    complete = all_passed and len(results) == len(pipeline_steps)
+    if complete:
         print(f">>> ALL {len(pipeline_steps)} PIPELINE STAGES PASSED (100% SUCCESS) in {total_time:.2f}s.")
         print(">>> Platform is fully verified, synchronized, and production-ready for Microsoft Fabric.")
     else:
         print(">>> ONE OR MORE STEPS FAILED. Please review the error logs above.")
     print("=" * 90)
+    return complete
 
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    main()
+    sys.exit(0 if main() else 1)

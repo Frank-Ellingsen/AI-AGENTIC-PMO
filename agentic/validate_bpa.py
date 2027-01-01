@@ -24,6 +24,9 @@ FACT_TABLES = [
     "Fact_Change_Request_VOR"
 ]
 
+# The Power BI project holds the only copy of the model.
+MODEL_DIR = Path("PMO_Model.SemanticModel") / "definition"
+
 def parse_tmdl_measures(measures_file: Path):
     content = measures_file.read_text(encoding="utf-8")
     
@@ -64,7 +67,7 @@ def parse_tmdl_measures(measures_file: Path):
 def check_bpa_01_fact_calculated_columns(base_dir: Path):
     """Rule 1: Direct Lake Optimization - Zero calculated columns in Fact tables."""
     violations = []
-    tables_dir = base_dir / "semantic_model" / "tables"
+    tables_dir = base_dir / MODEL_DIR / "tables"
     
     for fact in FACT_TABLES:
         fact_file = tables_dir / f"{fact}.tmdl"
@@ -95,7 +98,7 @@ def check_bpa_02_display_folders(measures):
 def check_bpa_03_relationships(base_dir: Path):
     """Rule 3: Relationship Integrity - Strict 1:N single-direction relationships from dimensions to facts."""
     violations = []
-    rel_file = base_dir / "semantic_model" / "relationships.tmdl"
+    rel_file = base_dir / MODEL_DIR / "relationships.tmdl"
     if not rel_file.exists():
         return [f"Relationships file not found at {rel_file}"]
         
@@ -125,7 +128,7 @@ def check_bpa_04_descriptions(measures):
 
 def main():
     base_dir = Path(__file__).resolve().parent.parent
-    measures_file = base_dir / "semantic_model" / "tables" / "_Measures.tmdl"
+    measures_file = base_dir / MODEL_DIR / "tables" / "_Measures.tmdl"
     
     print("=" * 70)
     print("PMO-EVM SEMANTIC MODEL - BEST PRACTICE ANALYZER (BPA) GATEWAY")

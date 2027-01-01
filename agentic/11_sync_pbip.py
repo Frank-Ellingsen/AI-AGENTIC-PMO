@@ -1,7 +1,7 @@
 """
 PBIP Synchronization & Validation Script
-Synchronizes TMDL definitions from semantic_model/ into PMO_Model.SemanticModel/definition/
-and validates full BPA compliance.
+Copies TMDL definitions from semantic_model/, when that working folder exists, into
+PMO_Model.SemanticModel/definition/ and validates full BPA compliance.
 """
 
 import shutil
@@ -18,11 +18,14 @@ def sync_pbip():
     print("SYNCHRONIZING TMDL DEFINITIONS TO PBIP SEMANTIC MODEL")
     print("=" * 75)
     
-    if target_pbip_def.exists():
-        shutil.rmtree(target_pbip_def)
-    shutil.copytree(src_tmdl, target_pbip_def)
-    
-    print(f"[OK] Synced {len(list(target_pbip_def.rglob('*.tmdl')))} TMDL files to: {target_pbip_def}")
+    # Never clear the model before knowing there is something to replace it with.
+    if (src_tmdl / "model.tmdl").is_file():
+        if target_pbip_def.exists():
+            shutil.rmtree(target_pbip_def)
+        shutil.copytree(src_tmdl, target_pbip_def)
+        print(f"[OK] Synced {len(list(target_pbip_def.rglob('*.tmdl')))} TMDL files to: {target_pbip_def}")
+    else:
+        print(f"[OK] No separate semantic_model/ folder. Validating the model in: {target_pbip_def}")
     
     print("\nExecuting BPA Gateway on synchronized model...")
     # Run BPA
