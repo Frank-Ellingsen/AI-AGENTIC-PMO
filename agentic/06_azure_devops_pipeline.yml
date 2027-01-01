@@ -11,7 +11,7 @@ trigger:
       - releases/*
   paths:
     include:
-      - semantic_model/**
+      - PMO_Model.SemanticModel/**
       - agentic/**
       - raw_csv/**
 

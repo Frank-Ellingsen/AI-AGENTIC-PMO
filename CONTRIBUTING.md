@@ -36,12 +36,8 @@ pip install duckdb pandas
 ```
 
 ### 2. Making Changes to DAX Measures
-1. Edit `semantic_model/tables/_Measures.tmdl`.
-2. Sync the changes to the PBIP model:
-   ```bash
-   python agentic/11_sync_pbip.py
-   ```
-3. Run the automated Best Practice Analyzer (BPA) gateway:
+1. Edit `PMO_Model.SemanticModel/definition/tables/_Measures.tmdl`.
+2. Run the automated Best Practice Analyzer (BPA) gateway:
    ```bash
    python agentic/validate_bpa.py
    ```
